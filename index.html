@@ -54,9 +54,25 @@ h2 { font: 800 clamp(2rem, 4.2vw, 3rem)/1.08 var(--f); letter-spacing: -.015em; 
 .btn[disabled] { opacity: .7; cursor: default; }
 
 /* ---------- example chats, one after another ---------- */
-.chats .stack { display: grid; justify-items: center; }
-.chats .stack .screen { grid-area: 1 / 1; transition: opacity .6s ease; }
-.chats .stack .screen[hidden] { display: block; opacity: 0; visibility: hidden; }
+/* A deck: the chat on top, the next two peeking out behind; the top card is dealt off to the side and tucked under. */
+.chats .stack { display: grid; justify-items: center; padding-block: 6px 16px; cursor: pointer; }
+.chats .stack .screen { grid-area: 1 / 1; box-shadow: 0 10px 30px rgb(0 0 0 / .28); transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease; transform-origin: 50% 90%; }
+.chats .stack .screen[data-pos="0"] { z-index: 3; }
+.chats .stack .screen[data-pos="1"] { z-index: 2; transform: translate(12px, 8px) rotate(3.5deg) scale(.97); }
+.chats .stack .screen[data-pos="2"] { z-index: 1; transform: translate(-12px, 14px) rotate(-3deg) scale(.94); }
+.chats .stack .screen[data-pos="3"] { z-index: 0; transform: translate(0, 18px) scale(.92); opacity: 0; }
+.chats .stack .screen.deal { animation: deal .85s cubic-bezier(.45,.05,.3,1) both; }
+@keyframes deal {
+  0%   { z-index: 4; transform: none; opacity: 1; }
+  45%  { z-index: 4; transform: translate(68%, -4%) rotate(14deg); }
+  50%  { z-index: 0; transform: translate(68%, -4%) rotate(14deg); }
+  100% { z-index: 0; transform: translate(-12px, 14px) rotate(-3deg) scale(.94); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chats .stack .screen { transition: opacity .4s ease; transform: none !important; }
+  .chats .stack .screen:not([data-pos="0"]) { opacity: 0; }
+  .chats .stack .screen.deal { animation: none; }
+}
 .chats .dots { display: flex; justify-content: center; gap: 2px; margin-top: 12px; }
 .chats .dots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .chats .dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--kachnar); opacity: .6; transition: background-color .3s, transform .3s, opacity .3s; }
@@ -273,11 +289,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <figure class="chats" aria-label="Example chats">
         <div class="stack">
           <img class="screen" src="assets/chat-pune.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a job offer from a startup in Austin while their mother, 68, lives alone in Pune. Gita says it is not an easy pull, and that at the very end of the Gita, in 18.63, Krishna leaves the choice to Arjuna: think it all through, and then do what you choose. Then, sit with your mother over a cup of chai.">
-          <img class="screen" src="assets/chat-meaning.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks whether 2.47 means they shouldn't care if they fail. Gita says absolutely not: Krishna is pointing to where your true power lies. You control the effort; the result depends on a thousand other things." hidden>
-          <img class="screen" src="assets/chat-nerves.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a big pitch to the board at 9 and their hands are shaking at midnight. Gita reminds them Arjuna's hands shook too, and with 2.47 says the slides and preparation are the work, and how the board reacts is the fruit. Get some rest." hidden>
-          <img class="screen" src="assets/chat-coworker.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how to not let a coworker get on their nerves in every meeting. Gita brings in Krishna's tortoise from 2.58, quietly pulling its legs into its shell, and says to be the little tortoise next time." hidden>
-          <img class="screen" src="assets/chat-anger.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how the Gita says anger ruins a person. Gita walks through 2.62 and 2.63: dwelling turns into attachment, desire into anger, and anger clouds the mind like mud stirred up in a clear pond." hidden>
-          <img class="screen" src="assets/chat-practice.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone skipped day 4 of waking at 6 to meditate. Gita says don't beat yourself up, and with 2.40 that those four mornings weren't wasted. Tomorrow is another morning." hidden>
+          <img class="screen" src="assets/chat-meaning.webp" width="860" height="1864" alt="A chat in the app. Someone asks whether 2.47 means they shouldn't care if they fail. Gita says absolutely not: Krishna is pointing to where your true power lies. You control the effort; the result depends on a thousand other things.">
+          <img class="screen" src="assets/chat-nerves.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a big pitch to the board at 9 and their hands are shaking at midnight. Gita reminds them Arjuna's hands shook too, and with 2.47 says the slides and preparation are the work, and how the board reacts is the fruit. Get some rest.">
+          <img class="screen" src="assets/chat-coworker.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how to not let a coworker get on their nerves in every meeting. Gita brings in Krishna's tortoise from 2.58, quietly pulling its legs into its shell, and says to be the little tortoise next time.">
+          <img class="screen" src="assets/chat-anger.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how the Gita says anger ruins a person. Gita walks through 2.62 and 2.63: dwelling turns into attachment, desire into anger, and anger clouds the mind like mud stirred up in a clear pond.">
+          <img class="screen" src="assets/chat-practice.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone skipped day 4 of waking at 6 to meditate. Gita says don't beat yourself up, and with 2.40 that those four mornings weren't wasted. Tomorrow is another morning.">
         </div>
         <div class="dots" role="group" aria-label="Choose an example">
           <button type="button" aria-label="Example 1 of 6" aria-current="true"></button>
@@ -450,11 +466,24 @@ for (const form of document.querySelectorAll("form.signup")) {
   const fig = document.querySelector(".chats"), shots = [...fig.querySelectorAll(".screen")], dots = [...fig.querySelectorAll(".dots button")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let at = 0, timer = 0, seen = false, held = false;
+  const n = shots.length;
   const show = (k) => {
-    at = (k + shots.length) % shots.length;
-    shots.forEach((s, i) => { s.hidden = i !== at; if (i === (at + 1) % shots.length) s.loading = "eager"; });
+    const was = at;
+    at = (k + n) % n;
+    shots.forEach((s, i) => {
+      const pos = (i - at + n) % n;
+      s.dataset.pos = String(Math.min(pos, 3));
+      s.setAttribute("aria-hidden", String(pos !== 0));
+      if (pos <= 2) s.loading = "eager";
+      s.classList.remove("deal");
+    });
+    // The card that was on top is dealt off and slid under the deck.
+    if (was !== at) { const out = shots[was]; void out.offsetWidth; out.classList.add("deal"); }
     dots.forEach((d, i) => d.setAttribute("aria-current", i === at ? "true" : "false"));
   };
+  shots.forEach((s) => s.addEventListener("animationend", () => s.classList.remove("deal")));
+  // Tapping the deck deals the next card.
+  fig.querySelector(".stack").addEventListener("click", () => { show(at + 1); held = true; tick(); });
   const tick = () => { clearTimeout(timer); if (seen && !held && !calm.matches) timer = setTimeout(() => { show(at + 1); tick(); }, 7000); };
   dots.forEach((d, i) => d.addEventListener("click", () => { show(i); held = true; tick(); }));
   fig.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { held = true; tick(); } });

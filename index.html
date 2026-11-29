@@ -218,7 +218,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <label class="chip"><input type="radio" name="platform" value="both"><span>Both</span></label>
             </fieldset>
             <p class="status" role="status" aria-live="polite"></p>
-            <p class="fine">We'll email you about the launch and our Kickstarter. <a href="#privacy">What we keep</a></p>
+            <p class="fine">We'll email you about the launch and our Kickstarter.</p>
           </div>
           <div class="thanks" role="status">
             <strong>You're on the list</strong>
@@ -273,17 +273,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <figure class="chats" aria-label="Example chats">
         <div class="stack">
           <img class="screen" src="assets/chat-pune.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a job offer from a startup in Austin, while their mother, 68, lives alone in Pune. Gita brings in 18.63, where Krishna tells Arjuna to think it all through and then do as he chooses, and asks whether they've asked their mother what she wants.">
-          <img class="screen" src="assets/chat-seed.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks whether raising a seed round like everyone in their batch is greed or dharma. Gita brings in 14.12, Krishna's list of what restless passion looks like, and asks whether they'd still build it if their batch went quiet." hidden>
+          <img class="screen" src="assets/chat-meaning.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks whether 2.47 means they shouldn't care if they fail. Gita explains it's the most misread verse: Krishna separates the work, which is ours, from its fruits, which never were, and in 2.48 names the evenness you get in return." hidden>
           <img class="screen" src="assets/chat-nerves.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a big pitch to the board at 9 the next morning and their hands are shaking at midnight. Gita brings in Arjuna's bow slipping in 1.30, Krishna telling him to stand up in 2.3, and 2.48, staying even whether it goes well or badly." hidden>
-          <img class="screen" src="assets/chat-quit.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone's manager presented their project as his own, and they're writing their resignation. Gita brings in 2.63, how anger leads to confusion, and asks them to wait one night." hidden>
+          <img class="screen" src="assets/chat-coworker.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how to not let a coworker get on their nerves in every meeting. Gita brings in 12.13, someone who hates no one, friendly, kind and quick to forgive, and suggests picking one good reason for what he's about to say." hidden>
+          <img class="screen" src="assets/chat-anger.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how the Gita says anger ruins a person. Gita walks through the staircase in 2.62 and 2.63, from dwelling on something, to attachment, desire, anger, confusion and lost judgment." hidden>
           <img class="screen" src="assets/chat-practice.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone skipped day 4 of waking at 6 to meditate. Gita brings in 6.35, practice and letting go, and 2.40, no effort on this path is ever wasted, and asks what if tomorrow is day 5, not day 1." hidden>
         </div>
         <div class="dots" role="group" aria-label="Choose an example">
-          <button type="button" aria-label="Example 1 of 5" aria-current="true"></button>
-          <button type="button" aria-label="Example 2 of 5" aria-current="false"></button>
-          <button type="button" aria-label="Example 3 of 5" aria-current="false"></button>
-          <button type="button" aria-label="Example 4 of 5" aria-current="false"></button>
-          <button type="button" aria-label="Example 5 of 5" aria-current="false"></button>
+          <button type="button" aria-label="Example 1 of 6" aria-current="true"></button>
+          <button type="button" aria-label="Example 2 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 3 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 4 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 5 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 6 of 6" aria-current="false"></button>
         </div>
         <figcaption class="slips">Examples we wrote. Gita's own replies vary.</figcaption>
       </figure>
@@ -316,10 +318,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <details>
           <summary>When can I get it, and what will it cost?</summary>
           <p>iPhone comes first, then Android. It will be a paid subscription, with seven free days for new subscribers.</p>
-        </details>
-        <details id="privacy">
-          <summary>What do you keep when I sign up?</summary>
-          <p>Your email, your phone type and reason for joining if you pick them, the site or link that brought you here, and the date. We use it to email you about the launch and the Kickstarter. Ask us to remove you any time at <a href="mailto:hello@yourfriendgita.com">hello@yourfriendgita.com</a>. Here is our <a href="https://iristfu.github.io/gita-legal/privacy/">privacy policy</a>.</p>
         </details>
       </div>
     </div>
@@ -392,7 +390,6 @@ if (KICKSTARTER_URL) {
   link.rel = "noopener";
 }
 
-document.querySelector('a[href="#privacy"]').addEventListener("click", () => { document.getElementById("privacy").open = true; });
 
 const params = new URLSearchParams(location.search);
 let source = params.get("utm_source") || params.get("ref") || "";

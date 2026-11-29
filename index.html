@@ -53,6 +53,23 @@ h2 { font: 800 clamp(2rem, 4.2vw, 3rem)/1.08 var(--f); letter-spacing: -.015em; 
 .btn:active { background: var(--aam); transform: translateY(2px); }
 .btn[disabled] { opacity: .7; cursor: default; }
 
+/* ---------- example chats, one after another ---------- */
+.chats .stack { display: grid; justify-items: center; }
+.chats .stack .screen { grid-area: 1 / 1; transition: opacity .6s ease; }
+.chats .stack .screen[hidden] { display: block; opacity: 0; visibility: hidden; }
+.chats .dots { display: flex; justify-content: center; gap: 2px; margin-top: 12px; }
+.chats .dots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.chats .dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--kachnar); opacity: .6; transition: background-color .3s, transform .3s, opacity .3s; }
+.chats .dots button[aria-current="true"]::before { background: var(--haldi); opacity: 1; transform: scale(1.3); }
+
+/* ---------- the join button that stays one tap away ---------- */
+.pin { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100% - 32px));
+  transform: translate(-50%, calc(100% + 30px)); transition: transform .35s ease, background-color .2s, color .2s; }
+.pin.on { transform: translate(-50%, 0); }
+.pin.over-yellow { background: var(--kajal); color: var(--haldi); }
+.pin.over-yellow:hover { background: var(--raat); }
+.pin:active { transform: translate(-50%, 2px); }
+
 /* ---------- top ---------- */
 .hero { position: relative; overflow: clip; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 80px; background: url("assets/toran.svg") repeat-x 50% 0 / 480px 80px; }
@@ -166,7 +183,7 @@ h2 { font: 800 clamp(2rem, 4.2vw, 3rem)/1.08 var(--f); letter-spacing: -.015em; 
 .final .btn { background: var(--jamun); color: var(--malai); }
 .final .btn:hover { background: var(--baingan); }
 .hills { display: block; width: 100%; height: clamp(220px, 30vw, 420px); }
-footer { background: var(--raat); font-size: .9375rem; padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); }
+footer { background: var(--raat); font-size: .9375rem; padding-block: 24px calc(96px + env(safe-area-inset-bottom, 0px)); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; color: var(--quiet); }
 </style>
 </head>
@@ -221,7 +238,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h2>A small practice for every day</h2>
         <p>A meditation, a verse and a short quiz, all from the Bhagavad Gita. Each day you practice, a marigold opens on your string.</p>
       </div>
-      <img class="screen" src="assets/today.webp" width="702" height="1512" loading="lazy" alt="Today in the app, with a string of marigolds, a ten minute meditation, the verse of the day and the quiz">
+      <img class="screen" src="assets/today.webp" width="750" height="1624" loading="lazy" alt="Home in the app, with a string of marigolds, a ten minute meditation, the verse of the day and the quiz">
     </div>
   </section>
   <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF8420" d="M0 0H1440V60C1260 34 1090 44 890 62C660 84 440 66 260 48C150 38 60 46 0 54Z"/><path fill="#FFC93C" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
@@ -253,9 +270,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h2>Talk a verse through</h2>
         <p>Gita is a warm, slightly witty guide to the book. Write or call, in English, Hindi or Hinglish, and open any verse Gita mentions to read it for yourself.</p>
       </div>
-      <figure>
-        <img class="screen" style="margin-inline:auto" src="assets/chat.webp" width="702" height="1512" loading="lazy" alt="A chat in the app. Someone didn't get an internship and keeps refreshing LinkedIn. Gita answers with verse 2.47, You have a right to your actions alone, never to their results.">
-        <figcaption class="slips">An example we wrote. Gita's own replies vary.</figcaption>
+      <figure class="chats" aria-label="Example chats">
+        <div class="stack">
+          <img class="screen" src="assets/chat-pune.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a job offer from a startup in Austin, while their mother, 68, lives alone in Pune. Gita brings in 18.63, where Krishna tells Arjuna to think it all through and then do as he chooses, and asks whether they've asked their mother what she wants.">
+          <img class="screen" src="assets/chat-seed.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks whether raising a seed round like everyone in their batch is greed or dharma. Gita brings in 14.12, Krishna's list of what restless passion looks like, and asks whether they'd still build it if their batch went quiet." hidden>
+          <img class="screen" src="assets/chat-quit.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone's manager presented their project as his own, and they're writing their resignation. Gita brings in 2.63, how anger leads to confusion, and asks them to wait one night." hidden>
+          <img class="screen" src="assets/chat-maths.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. A parent yelled at their 9 year old son over maths homework and saw his face fall. Gita brings in 6.32, feeling another's joy and pain as your own, and suggests sitting on his side of the table." hidden>
+          <img class="screen" src="assets/chat-wedding.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. A mother's daughter is marrying someone the family has never met, and her father isn't speaking to her. Gita brings in 12.15, someone who doesn't let fear decide, and asks what she actually knows about him." hidden>
+        </div>
+        <div class="dots" role="group" aria-label="Choose an example">
+          <button type="button" aria-label="Example 1 of 5" aria-current="true"></button>
+          <button type="button" aria-label="Example 2 of 5" aria-current="false"></button>
+          <button type="button" aria-label="Example 3 of 5" aria-current="false"></button>
+          <button type="button" aria-label="Example 4 of 5" aria-current="false"></button>
+          <button type="button" aria-label="Example 5 of 5" aria-current="false"></button>
+        </div>
+        <figcaption class="slips">Examples we wrote. Gita's own replies vary.</figcaption>
       </figure>
     </div>
   </section>
@@ -336,6 +366,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
 </main>
 
+<button class="btn pin" type="button" id="pin" aria-hidden="true" tabindex="-1">Join the waitlist</button>
+
 <footer>
   <div class="wrap">
     <span>© 2026 Your Friend, Gita</span>
@@ -415,6 +447,49 @@ for (const form of document.querySelectorAll("form.signup")) {
       button.disabled = false;
     }
   });
+}
+// The example chats take turns: a new one every few seconds while on screen, paused while you hover or pick one.
+{
+  const fig = document.querySelector(".chats"), shots = [...fig.querySelectorAll(".screen")], dots = [...fig.querySelectorAll(".dots button")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let at = 0, timer = 0, seen = false, held = false;
+  const show = (k) => {
+    at = (k + shots.length) % shots.length;
+    shots.forEach((s, i) => { s.hidden = i !== at; if (i === (at + 1) % shots.length) s.loading = "eager"; });
+    dots.forEach((d, i) => d.setAttribute("aria-current", i === at ? "true" : "false"));
+  };
+  const tick = () => { clearTimeout(timer); if (seen && !held && !calm.matches) timer = setTimeout(() => { show(at + 1); tick(); }, 7000); };
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); held = true; tick(); }));
+  fig.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { held = true; tick(); } });
+  fig.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { held = false; tick(); } });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }, { threshold: 0.4 }).observe(fig);
+  calm.addEventListener("change", tick);
+  show(0);
+}
+
+// Join the waitlist stays one tap away: it shows once the first form is out of sight and hides near a form or after signing up.
+{
+  const pin = document.getElementById("pin"), forms = [...document.querySelectorAll("form.signup")], first = forms[0];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const near = new Set();
+  const update = () => {
+    const show = near.size === 0 && first.getBoundingClientRect().bottom < 0 && !forms.some((f) => f.classList.contains("done"));
+    pin.classList.toggle("on", show);
+    pin.setAttribute("aria-hidden", String(!show));
+    pin.tabIndex = show ? 0 : -1;
+    // Yellow on yellow vanishes: over a yellow section it turns dark.
+    const y = innerHeight - 40;
+    pin.classList.toggle("over-yellow", [...document.querySelectorAll(".on-yellow")].some((e) => { const r = e.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
+  };
+  new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); update(); }).observe(first);
+  forms.slice(1).forEach((f) => new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); update(); }).observe(f));
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  pin.addEventListener("click", () => {
+    first.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+    setTimeout(() => first.querySelector("input[type=email]").focus({ preventScroll: true }), calm.matches ? 0 : 500);
+  });
+  update();
 }
 </script>
 <script type="module" src="assets/moving.js"></script>

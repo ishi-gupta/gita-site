@@ -159,6 +159,25 @@ h2 { font: 800 clamp(2rem, 4.2vw, 3rem)/1.08 var(--f); letter-spacing: -.015em; 
 .verse { color: var(--quiet); }
 .verse b { color: var(--haldi); font-weight: 800; }
 
+/* ---------- an old book about modern life ---------- */
+.old-new .pad { padding-block: 8px 40px; }
+.old-new .say { max-width: 38rem; }
+.pairs { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.then { display: grid; align-content: start; gap: 14px; padding: 24px 24px 26px; background: var(--baingan); border-radius: 26px 22px 28px 24px; transform: rotate(var(--tilt, 0deg)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.then:nth-child(3n+1) { --tilt: -1deg; } .then:nth-child(3n+2) { --tilt: .7deg; } .then:nth-child(3n) { --tilt: -.5deg; }
+.then:hover { transform: rotate(0deg) translateY(-3px); }
+.now { font: 800 1.375rem/1.2 var(--f); letter-spacing: -.01em; text-wrap: balance; }
+.old { color: var(--quiet); font-size: 1rem; line-height: 1.5; }
+.old b { display: block; color: var(--haldi); font-weight: 700; font-size: .9375rem; margin-bottom: 4px; }
+@media (max-width: 980px) { .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .pairs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * max(22px, env(safe-area-inset-left, 0px))) calc(-1 * max(22px, env(safe-area-inset-right, 0px)));
+    padding: 8px max(22px, env(safe-area-inset-right, 0px)) 12px max(22px, env(safe-area-inset-left, 0px)); scroll-padding-inline: max(22px, env(safe-area-inset-left, 0px)); }
+  .pairs::-webkit-scrollbar { display: none; }
+  .then { scroll-snap-align: start; }
+}
+
 /* ---------- meditation: listen to the start of one ---------- */
 .meditate .pad { padding-top: 24px; }
 .player { display: flex; align-items: center; gap: 18px; margin-top: 8px; padding: 16px 22px 16px 16px; background: var(--baingan); border-radius: 30px 26px 31px 27px; max-width: 26rem; }
@@ -270,6 +289,41 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </div>
   </div>
+
+  <section class="old-new" id="old-new">
+    <div class="wrap pad">
+      <div class="say">
+        <h2>Over two thousand years old, and still about your week</h2>
+        <p>The Bhagavad Gita is a conversation between a prince and his charioteer on a battlefield, written down long ago. Read it now and it sounds like it was written about you.</p>
+      </div>
+      <ul class="pairs">
+        <li class="then">
+          <p class="now">Waiting to hear back after the interview</p>
+          <p class="old"><b>Krishna, 2.47</b> You have a right to your work, but never to its fruits.</p>
+        </li>
+        <li class="then">
+          <p class="now">Still scrolling at 1am</p>
+          <p class="old"><b>Arjuna, 6.34</b> The mind really is restless, Krishna. Holding it still seems as hard as holding the wind.</p>
+        </li>
+        <li class="then">
+          <p class="now">The email you almost sent angry</p>
+          <p class="old"><b>Krishna, 2.63</b> Anger leads to confusion, and confusion makes you forget what you know.</p>
+        </li>
+        <li class="then">
+          <p class="now">Every notification pulling at you</p>
+          <p class="old"><b>Krishna, 2.58</b> Like a tortoise pulling its legs into its shell, they can pull their senses back from the things around them.</p>
+        </li>
+        <li class="then">
+          <p class="now">The voice that says you're not enough</p>
+          <p class="old"><b>Krishna, 6.5</b> You are your own best friend, and you are your own worst enemy.</p>
+        </li>
+        <li class="then">
+          <p class="now">Working late, sleeping less</p>
+          <p class="old"><b>Krishna, 6.17</b> Balanced in how hard they work, and balanced in sleeping and waking.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section class="meditate" id="meditate">
     <div class="wrap two pad">

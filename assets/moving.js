@@ -54,6 +54,8 @@ function clock(box, step) {
   show();
   const wake = clock(box, (dt) => { if (calm.matches) return show(), false; t += dt; show(); });
   calm.addEventListener('change', wake);
+  // The page's meditation player starts the sit over.
+  addEventListener('sit:restart', () => { t = 0; show(); wake(); });
 })();
 
 // ---------- the bookshelf ----------

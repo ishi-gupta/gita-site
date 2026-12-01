@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Friend, Gita</title>
-<meta name="description" content="A meditation and wisdom app built on the Bhagavad Gita. Join the waitlist.">
+<meta name="description" content="The Bhagavad Gita app. A guided meditation every day, the whole book to read and hear, and a warm guide to talk it through. Join the waitlist.">
 <link rel="canonical" href="https://yourfriendgita.com/">
 <meta property="og:url" content="https://yourfriendgita.com/">
 <meta property="og:title" content="Your Friend, Gita">
@@ -159,6 +159,30 @@ h2 { font: 800 clamp(2rem, 4.2vw, 3rem)/1.08 var(--f); letter-spacing: -.015em; 
 .verse { color: var(--quiet); }
 .verse b { color: var(--haldi); font-weight: 800; }
 
+/* ---------- meditation: listen to the start of one ---------- */
+.meditate .pad { padding-top: 24px; }
+.player { display: flex; align-items: center; gap: 18px; margin-top: 8px; padding: 16px 22px 16px 16px; background: var(--baingan); border-radius: 30px 26px 31px 27px; max-width: 26rem; }
+.play { flex: none; width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--haldi); cursor: pointer; display: grid; place-items: center; }
+.play:hover { background: #FFD65F; }
+.play i { width: 0; height: 0; margin-left: 5px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--kajal); }
+.play[aria-pressed="true"] i { width: 18px; height: 22px; margin: 0; border: 0; border-inline: 6px solid var(--kajal); }
+.player .meta { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.player strong { font-weight: 700; }
+.player span { color: var(--quiet); font-size: .9375rem; }
+.player .bar { height: 5px; margin-top: 8px; border-radius: 3px; background: var(--jamun); overflow: hidden; }
+.player .bar i { display: block; height: 100%; width: 0; background: var(--haldi); transition: width .25s linear; }
+
+/* ---------- try a box breath ---------- */
+.box { position: relative; width: min(100%, 360px); aspect-ratio: 1; justify-self: center; }
+.box svg { width: 100%; height: 100%; }
+.box .edge-line { fill: none; stroke: var(--baingan); stroke-width: 8; }
+.box .fill { fill: var(--baingan); transform-origin: 150px 150px; transform: scale(.55); transition: transform 4s cubic-bezier(.45,0,.55,1), fill 1s; }
+.box.in .fill, .box.top .fill { transform: scale(1); fill: var(--jacaranda); }
+.box .dot { fill: var(--haldi); }
+.say-box { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; pointer-events: none; }
+.say-box strong { font: 800 1.5rem/1.2 var(--f); max-width: 9ch; margin-inline: auto; text-wrap: balance; }
+.say-box span { font: 700 2.4rem/1 var(--f); color: var(--haldi); min-height: 1em; }
+
 .read { overflow: clip; background: var(--kachnar); color: var(--kajal); }
 .read-head { display: grid; gap: 14px; justify-items: center; text-align: center; padding-block: 24px 44px; }
 .read-head p { max-width: 36rem; font-size: 1.125rem; }
@@ -208,6 +232,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="hero">
     <div class="wrap">
       <nav class="top" aria-label="Main">
+        <a href="#meditate">Meditation</a>
         <a href="#app">The app</a>
         <a href="#kickstarter">Kickstarter</a>
         <a href="#faq">Questions</a>
@@ -215,8 +240,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="hero-grid">
         <div class="hero-copy">
           <h1><img src="assets/title.svg" alt="Your Friend, Gita" width="500" height="244"></h1>
-          <p class="promise">One of the greatest books of all time, to guide your life</p>
-          <p class="lede">A meditation and wisdom app built on the Bhagavad Gita.</p>
+          <p class="promise">The Bhagavad Gita app</p>
+          <p class="lede">Meditate with it, read it and talk it through. A guided meditation every day, the whole book in Sanskrit, English and Hindi, and a warm guide who knows it well.</p>
           <form class="signup" id="join" novalidate>
           <div class="fields">
             <div class="row">
@@ -247,6 +272,26 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </div>
 
+  <section class="meditate" id="meditate">
+    <div class="wrap two pad">
+      <div class="say">
+        <h2>A guided meditation every day</h2>
+        <p>Each one starts from a single verse. Gita tells you the story behind it, counts you through your breathing, then leaves you in quiet with one line to carry into your day.</p>
+        <p>About ten minutes, in the warm voice of a grandfather who has read the book many times.</p>
+        <div class="player" id="player">
+          <button type="button" class="play" aria-label="Play the first minute of a meditation" aria-pressed="false"><i></i></button>
+          <div class="meta">
+            <strong>Listen to the first minute</strong>
+            <span>The hundredth time, on verse 6.34</span>
+            <div class="bar" aria-hidden="true"><i></i></div>
+          </div>
+          <audio preload="none" src="assets/meditation-6-34.mp3"></audio>
+        </div>
+      </div>
+      <div class="sit" id="sit"></div>
+    </div>
+  </section>
+
   <section class="today on-yellow" id="app">
     <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#2E2178" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
     <div class="wrap two pad">
@@ -259,14 +304,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
   <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF8420" d="M0 0H1440V60C1260 34 1090 44 890 62C660 84 440 66 260 48C150 38 60 46 0 54Z"/><path fill="#FFC93C" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
 
-  <section>
+  <section class="breathe-try">
     <div class="wrap two flip pad">
       <div class="say">
-        <h2>Sit with one image from the Gita</h2>
-        <p>Each guided meditation has a story to picture, breath work and one verse to carry into your day. The picture starts restless and settles as you sit.</p>
-        <p class="verse"><b>6.19</b> Like a lamp in a windless place that does not flicker</p>
+        <h2>Try one box breath</h2>
+        <p>In for four, hold for four, out for four, hold for four. In the app Gita counts every round out loud, so you can close your eyes.</p>
+        <div><button type="button" class="btn" id="box-go">Breathe with me</button></div>
       </div>
-      <div class="sit" id="sit"></div>
+      <div class="box" id="box" aria-live="polite">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <rect class="fill" x="60" y="60" width="180" height="180" rx="26"/>
+          <rect class="edge-line" x="30" y="30" width="240" height="240" rx="34"/>
+          <circle class="dot" r="11" cx="30" cy="270"/>
+        </svg>
+        <div class="say-box"><strong id="box-word">Ready when you are</strong><span id="box-count"></span></div>
+      </div>
     </div>
   </section>
 
@@ -328,6 +380,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p>No. It's for anyone, whatever you believe, and you can start from zero.</p>
         </details>
         <details>
+          <summary>I've never meditated. Is that all right?</summary>
+          <p>Yes. Every meditation guides you from the first breath, and you can keep your eyes open if you like. Most people start with the one for the day.</p>
+        </details>
+        <details>
           <summary>Whose translation is it?</summary>
           <p>Our own. We made the English and Hindi from the public-domain Sanskrit and cross-checked them against two older public-domain translations, by Annie Besant and K. T. Telang.</p>
         </details>
@@ -362,6 +418,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </fieldset>
             <div class="row"><label class="hp" for="interest-2">What brings you here?</label><select id="interest-2" name="interest">
               <option value="">What brings you here? (optional)</option>
+              <option value="meditate">Want to meditate every day</option>
               <option value="curious">Curious about the Gita</option>
               <option value="decisions">Working through something big</option>
               <option value="grew-up">Grew up with it, want to go deeper</option>
@@ -516,6 +573,50 @@ for (const form of document.querySelectorAll("form.signup")) {
     setTimeout(() => first.querySelector("input[type=email]").focus({ preventScroll: true }), calm.matches ? 0 : 500);
   });
   update();
+}
+
+// The first minute of a real meditation. Playing it starts the lamp over, so the wind drops while you listen.
+{
+  const box = document.getElementById("player"), btn = box.querySelector(".play"), audio = box.querySelector("audio"), bar = box.querySelector(".bar i");
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      if (audio.currentTime === 0 || audio.ended) dispatchEvent(new Event("sit:restart"));
+      audio.play();
+    } else audio.pause();
+  });
+  const sync = () => { const on = !audio.paused; btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Pause" : "Play the first minute of a meditation"); };
+  audio.addEventListener("play", sync);
+  audio.addEventListener("pause", sync);
+  audio.addEventListener("ended", () => { audio.currentTime = 0; bar.style.width = "0"; sync(); });
+  audio.addEventListener("timeupdate", () => { if (audio.duration) bar.style.width = (100 * audio.currentTime / audio.duration).toFixed(1) + "%"; });
+}
+
+// One box breath, three rounds: the dot walks the square and the middle fills as you breathe in.
+{
+  const box = document.getElementById("box"), go = document.getElementById("box-go"), word = document.getElementById("box-word"), count = document.getElementById("box-count"), dot = box.querySelector(".dot");
+  const PHASES = [["Breathe in", "in", [30, 270], [30, 30]], ["Hold", "top", [30, 30], [270, 30]], ["And out", "out", [270, 30], [270, 270]], ["Hold", "bottom", [270, 270], [30, 270]]];
+  const ROUNDS = 3, SIDE = 4;
+  let raf = 0, started = 0;
+  const stop = (msg) => {
+    cancelAnimationFrame(raf); raf = 0;
+    box.className = "box"; dot.setAttribute("cx", 30); dot.setAttribute("cy", 270);
+    word.textContent = msg; count.textContent = ""; go.textContent = "Breathe with me";
+  };
+  const frame = (now) => {
+    const sec = (now - started) / 1000, step = Math.floor(sec / SIDE);
+    if (step >= ROUNDS * 4) return stop("Nicely done");
+    const [say, cls, a, b] = PHASES[step % 4], u = (sec % SIDE) / SIDE;
+    if (box.dataset.step !== String(step)) { box.dataset.step = String(step); box.className = "box " + cls; word.textContent = say; }
+    count.textContent = String(Math.floor(sec % SIDE) + 1);
+    dot.setAttribute("cx", (a[0] + (b[0] - a[0]) * u).toFixed(1));
+    dot.setAttribute("cy", (a[1] + (b[1] - a[1]) * u).toFixed(1));
+    raf = requestAnimationFrame(frame);
+  };
+  go.addEventListener("click", () => {
+    if (raf) return stop("Ready when you are");
+    delete box.dataset.step; started = performance.now(); go.textContent = "Stop";
+    raf = requestAnimationFrame(frame);
+  });
 }
 </script>
 <script type="module" src="assets/moving.js"></script>

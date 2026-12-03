@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Friend, Gita</title>
+<meta name="description" content="A meditation and wisdom app built on the Bhagavad Gita. Ten minutes a day, and the whole book in plain English or Hindi. Join the waitlist.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Your Friend, Gita">
+<meta property="og:description" content="One of the greatest books of all time, to guide your life.">
+<meta property="og:image" content="https://yourfriendgita.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gita, a small flame in a pink clay lamp, waving">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E2178">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght,SOFT,WONK@9..144,800,100,1&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="preload" as="image" href="assets/next/app-home.webp">
+<style>
+/* The design identity (design/IDENTITY.md): purple first with yellow on top, flat, cut by hand.
+   No outlines, shadows, gradients or glow. Words follow brand/VOICE.md.
+   Big typed headings are Fraunces uncut (the identity's "in reserve, outside the app" letters). */
+:root {
+  --jamun: #2E2178; --raat: #1E1554; --baingan: #43319E; --jacaranda: #6A50CF; --kachnar: #BBA6F5; --quiet: #CDBEFA;
+  --haldi: #FFC93C; --aam: #FFB01F; --makhan: #FFE48F; --genda: #FF8420; --rani: #F0287C; --gulab: #FF8DB6;
+  --anaar: #B5125C; --malai: #FFF3DC; --kajal: #170F45;
+  --f: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cut: "Fraunces", Georgia, serif;
+  --sa: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--jamun); }
+body { margin: 0; background: var(--jamun); color: var(--malai); font: 400 1.0625rem/1.6 var(--f); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 4px; }
+p, h1, h2, h3, figure, blockquote { margin: 0; }
+button { font: inherit; color: inherit; }
+h2 { font: 800 clamp(2.1rem, 4.6vw, 3.4rem)/1.04 var(--cut); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.01em; text-wrap: balance; }
+h3 { font: 800 1.375rem/1.2 var(--f); letter-spacing: -.01em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--haldi); outline-offset: 3px; border-radius: 8px; }
+.on-light :focus-visible { outline-color: var(--kajal); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-inline: max(22px, env(safe-area-inset-left, 0px)) max(22px, env(safe-area-inset-right, 0px)); }
+.edge { display: block; width: 100%; height: clamp(40px, 6vw, 86px); margin-bottom: -1px; }
+[hidden] { display: none !important; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.pad { padding-block: 76px 92px; }
+.lead { font-size: 1.1875rem; max-width: 34rem; }
+.quiet { color: var(--quiet); }
+.num { color: var(--haldi); font-weight: 800; }
+.on-light .num { color: var(--anaar); }
+
+/* things come up into place once, as you reach them */
+.rise { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border: 0;
+  border-radius: 28px 25px 30px 24px; background: var(--haldi); color: var(--kajal); font: 700 1.125rem/1.2 var(--f);
+  text-decoration: none; cursor: pointer; white-space: nowrap; gap: .3em; transition: background-color .15s, transform .15s;
+}
+.btn:hover { background: #FFD65F; transform: rotate(-1deg); }
+.btn:active { background: var(--aam); transform: translateY(2px); }
+.btn[disabled] { opacity: .7; cursor: default; }
+.btn.dark { background: var(--jamun); color: var(--malai); }
+.btn.dark:hover { background: var(--baingan); }
+.btn.small { min-height: 48px; padding: 0 20px; font-size: 1rem; }
+
+/* a phone, cut from dark paper, with a second paper behind it instead of a shadow */
+.phone { position: relative; width: min(100%, 320px); justify-self: center; }
+.phone::before { content: ""; position: absolute; inset: 0; border-radius: 46px 42px 48px 43px; background: var(--back, var(--genda)); transform: translate(12px, 12px) rotate(2deg); }
+.phone > img, .phone > .sit { position: relative; display: block; width: 100%; height: auto; border-radius: 40px; border: 9px solid var(--kajal); background: var(--raat); }
+.phone.tilt { transform: rotate(-3deg); }
+.phone.tilt-r { transform: rotate(2.5deg); }
+
+/* ---------- the join button that stays one tap away ---------- */
+.pin { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100% - 32px));
+  transform: translate(-50%, calc(100% + 30px)); transition: transform .35s ease, background-color .2s, color .2s; }
+.pin.on { transform: translate(-50%, 0); }
+.pin.on:hover { transform: translate(-50%, 0); }
+.pin.over-yellow { background: var(--kajal); color: var(--haldi); }
+.pin.over-yellow:hover { background: var(--raat); }
+.pin.on:active { transform: translate(-50%, 2px); }
+
+/* ---------- top ---------- */
+.hero { position: relative; overflow: clip; background-color: var(--jamun); }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 80px; background: url("assets/toran.svg") repeat-x 50% 0 / 480px 80px; z-index: 2; }
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.sky i { position: absolute; border-radius: 50%; }
+.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px 28px; padding-top: calc(98px + env(safe-area-inset-top, 0px)); }
+.top .name { font: 800 1.25rem/1 var(--cut); font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--haldi); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.top .name img { width: 34px; height: 34px; border-radius: 9px; }
+.top nav { display: flex; gap: min(28px, 4vw); }
+.top nav a { white-space: nowrap; font-weight: 600; text-decoration: none; padding-block: 12px; }
+.top nav a:hover { text-decoration: underline; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 48px; align-items: center; padding-block: 36px 96px; }
+.hero-copy { display: grid; gap: 22px; justify-items: start; }
+.hero .logo { width: min(100%, 360px); height: auto; margin-left: -4px; }
+.hero h1 { font: 800 clamp(2.5rem, 5.4vw, 4.3rem)/1 var(--cut); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.015em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--haldi); }
+.hero .lede { font-size: 1.1875rem; color: var(--quiet); max-width: 31rem; }
+.hero .lede b { color: var(--malai); font-weight: 600; }
+.stage { position: relative; display: grid; justify-items: center; padding-block: 10px 18px; }
+.stage .disc { position: absolute; width: min(128%, 600px); max-width: none; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.stage .phone { --back: var(--rani); width: min(74%, 330px); }
+.stage .peek { position: absolute; width: min(42%, 200px); left: max(-2%, -14px); bottom: 2%; transform-origin: 50% 90%; animation: sway 6s ease-in-out infinite; }
+@keyframes sway { 50% { transform: rotate(2.4deg) scale(1.01); } }
+@media (max-width: 900px) {
+  .top { justify-content: center; padding-top: 88px; }
+  .top nav { display: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 18px 64px; }
+  .hero-copy { justify-items: center; text-align: center; }
+  .hero .logo { width: min(64vw, 270px); margin-left: 0; }
+  .stage .phone { width: min(70%, 300px); }
+}
+
+/* ---------- form ---------- */
+.signup { display: grid; width: 100%; max-width: 31rem; text-align: left; }
+.signup .fields { display: grid; gap: 14px; }
+.signup .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.signup input[type="email"], .signup select {
+  flex: 1 1 210px; min-width: 0; min-height: 58px; padding: 0 20px; border: 0; border-radius: 26px 22px 28px 23px;
+  background: var(--malai); color: var(--kajal); font: 500 1.0625rem var(--f);
+}
+.signup input::placeholder { color: #6B5F93; opacity: 1; }
+.signup .btn { flex: 1 0 auto; }
+.signup select { border-right: 20px solid transparent; background-clip: border-box; }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.choices .label { font-weight: 600; margin-right: 4px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.chip span { display: flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 22px 24px 21px 25px; background: var(--baingan); color: var(--malai); font-weight: 600; }
+.chip input:checked + span { background: var(--malai); color: var(--kajal); }
+.chip input:checked + span::before { content: "✓"; margin-right: 8px; }
+.chip input:focus-visible + span { outline: 3px solid var(--haldi); outline-offset: 2px; }
+.fine { font-size: .9375rem; line-height: 1.5; color: var(--quiet); }
+.status { font-weight: 600; }
+.status:empty { display: none; }
+.status.error { color: var(--gulab); }
+.signup.done .fields { display: none; }
+.thanks { display: none; gap: 10px; justify-items: start; }
+.signup.done .thanks { display: grid; }
+.thanks strong { font: 800 1.9rem/1.1 var(--cut); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.thanks .send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 4px; }
+@media (max-width: 900px) { .hero .signup { justify-self: center; } .hero .choices { justify-content: center; } .hero .fine { text-align: center; } .hero .thanks { justify-items: center; text-align: center; } .hero .thanks .send { justify-content: center; } }
+
+/* ---------- what would help you most ---------- */
+.help { background: var(--haldi); color: var(--kajal); }
+.help-head { display: grid; gap: 14px; max-width: 40rem; }
+.help-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 44px; align-items: start; margin-top: 40px; }
+.goals { display: grid; gap: 12px; }
+.goal { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 76px; padding: 10px 20px 10px 12px; border: 0; cursor: pointer; text-align: left;
+  background: var(--malai); color: var(--kajal); font: 700 1.25rem/1.2 var(--f); border-radius: 30px 26px 31px 25px; transition: transform .2s, background-color .2s, color .2s; }
+.goal:nth-child(2) { border-radius: 26px 31px 25px 30px; }
+.goal:nth-child(3) { border-radius: 31px 25px 29px 27px; }
+.goal img { width: 56px; height: 56px; flex: none; transition: transform .3s cubic-bezier(.2,.8,.2,1.4); }
+.goal:hover { transform: translateX(4px); }
+.goal[aria-pressed="true"] { background: var(--jamun); color: var(--malai); transform: translateX(10px) rotate(-.6deg); }
+.goal[aria-pressed="true"] img { transform: scale(1.14) rotate(-6deg); }
+.first { position: relative; background: var(--jamun); color: var(--malai); border-radius: 34px 28px 36px 30px; padding: 30px 30px 32px; display: grid; gap: 18px; }
+.first .big { font: 800 clamp(3rem, 7vw, 4.4rem)/.9 var(--f); color: var(--haldi); letter-spacing: -.02em; }
+.first .who { font-weight: 600; color: var(--quiet); margin-left: 12px; font-size: 1rem; letter-spacing: 0; }
+.first blockquote { font: 500 clamp(1.3rem, 2.4vw, 1.6rem)/1.4 var(--f); text-wrap: pretty; }
+.first .more { color: var(--quiet); font-size: 1rem; }
+.first .more:empty { display: none; }
+.first .sa { font: 400 1.125rem/1.75 var(--sa); color: var(--kachnar); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+.steps li { display: grid; justify-items: center; gap: 4px; text-align: center; font: 600 .9375rem/1.25 var(--f); color: var(--quiet); }
+.steps img { width: 44px; height: 44px; }
+.first .signup { max-width: none; }
+.first .swap { animation: swap .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 900px) { .help-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; } .goal[aria-pressed="true"] { transform: rotate(-.6deg); } .first { padding: 24px 20px 26px; } }
+
+/* ---------- the day ---------- */
+.day-head { display: grid; gap: 16px; justify-items: center; text-align: center; padding-block: 76px 40px; }
+.string { position: relative; width: min(100%, 560px); margin-top: 10px; }
+.string svg { position: absolute; inset: 0 0 auto; width: 100%; height: 46px; overflow: visible; }
+.string ol { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
+.string li { display: grid; justify-items: center; gap: 6px; font: 700 .9375rem/1 var(--f); color: var(--kachnar); }
+.string li:nth-child(1), .string li:nth-child(7) { padding-top: 0; } .string li:nth-child(2), .string li:nth-child(6) { padding-top: 9px; }
+.string li:nth-child(3), .string li:nth-child(5) { padding-top: 15px; } .string li:nth-child(4) { padding-top: 17px; }
+.string .bead { position: relative; width: 46px; height: 46px; display: grid; place-items: center; }
+.string .bead::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--jacaranda); }
+.string .bead img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.string .today { color: var(--haldi); }
+.string .today .bead::before { background: var(--haldi); width: 22px; height: 22px; transition: opacity .3s; }
+.string .today .bead img { transform: scale(0) rotate(-80deg); transition: transform .8s cubic-bezier(.2,.9,.2,1.35); }
+.string.done .today .bead img { transform: none; }
+.string.done .today .bead::before { opacity: 0; }
+.band { position: relative; }
+.band .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 64px 84px; }
+.band .say { display: grid; gap: 18px; max-width: 30rem; }
+.band .say p { font-size: 1.125rem; }
+.stop { display: inline-flex; align-items: center; gap: 10px; font: 700 1rem/1 var(--f); }
+.stop i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--kajal); color: var(--malai); font-style: normal; }
+.band.sitting { background: var(--gulab); color: var(--kajal); }
+.band.sitting .phone { --back: var(--rani); }
+.sit { overflow: hidden; aspect-ratio: 390 / 800; }
+.sit svg { width: 100%; height: 100%; }
+.band.verse { background: var(--malai); color: var(--kajal); }
+.band.verse .two > :first-child { order: 2; }
+.card { position: relative; background: var(--jamun); color: var(--malai); border-radius: 30px 34px 28px 36px; padding: 28px 28px 30px; display: grid; gap: 16px; transform: rotate(-1.2deg); }
+.card .big { font: 800 clamp(3rem, 7vw, 4.4rem)/.9 var(--f); color: var(--haldi); letter-spacing: -.02em; }
+.card .text { font: 500 clamp(1.25rem, 2.3vw, 1.5rem)/1.45 var(--f); min-height: 6.6em; text-wrap: pretty; }
+.card .text.sa { font: 400 clamp(1.2rem, 2.2vw, 1.4rem)/1.8 var(--sa); }
+.card .text small { display: block; margin-top: 10px; font: 400 1rem/1.6 var(--sa); color: var(--kachnar); }
+.card .who { color: var(--quiet); font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills button { min-height: 44px; padding: 0 16px; border: 0; cursor: pointer; border-radius: 20px 22px 19px 23px; background: var(--baingan); color: var(--malai); font: 600 1rem/1 var(--f); }
+.pills button[lang="hi"] { font-family: var(--sa); }
+.pills button[aria-pressed="true"] { background: var(--malai); color: var(--kajal); }
+.band.quiz { background: var(--jamun); }
+.q { display: grid; gap: 14px; width: min(100%, 30rem); justify-self: center; }
+.q h3 { font: 800 clamp(1.35rem, 2.6vw, 1.7rem)/1.2 var(--f); text-align: center; margin-bottom: 6px; }
+.q .wheel { width: 76px; height: 76px; justify-self: center; }
+.q .opt { min-height: 62px; padding: 12px 22px; border: 0; cursor: pointer; text-align: left; background: var(--malai); color: var(--kajal); font: 700 1.125rem/1.3 var(--f); border-radius: 30px 26px 31px 25px; transition: background-color .2s, transform .2s, opacity .2s; }
+.q .opt:nth-of-type(2) { border-radius: 26px 31px 25px 30px; }
+.q .opt:hover:not([disabled]) { transform: translateX(4px); }
+.q .opt[disabled] { cursor: default; }
+.q .opt.right { background: var(--haldi); }
+.q .opt.right::before { content: "✓ "; }
+.q .opt.wrong { background: var(--gulab); }
+.q.answered .opt:not(.right):not(.wrong) { opacity: .55; }
+.q .after { display: none; gap: 10px; justify-items: center; text-align: center; }
+.q.answered .after { display: grid; animation: swap .5s cubic-bezier(.2,.8,.2,1); }
+.q .after strong { font: 800 1.25rem/1.2 var(--f); }
+.q .after img { width: 84px; height: 84px; animation: pop .7s cubic-bezier(.2,.9,.2,1.4); }
+@keyframes pop { from { transform: scale(0) rotate(-20deg); } }
+.q .after p { text-align: left; }
+@media (max-width: 900px) {
+  .band .two { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 48px 64px; }
+  .band.verse .two > :first-child { order: 0; }
+  .day-head { padding-block: 56px 32px; }
+}
+
+/* ---------- read ---------- */
+.read { overflow: clip; background: var(--kachnar); color: var(--kajal); }
+.read-head { display: grid; gap: 14px; justify-items: center; text-align: center; padding-block: 24px 44px; }
+.read-head p { max-width: 38rem; font-size: 1.125rem; }
+.shelves { display: grid; justify-content: center; row-gap: 24px; }
+.row-of { position: relative; }
+.board { position: absolute; left: -100vw; right: -100vw; height: 11px; background: var(--baingan); }
+.bk { position: absolute; padding: 0; border: 0; border-radius: 4px 4px 0 0; overflow: hidden; cursor: pointer; }
+.bk i { position: absolute; }
+.bk .fr { inset: 0; background: var(--raat); }
+.bk .bd { left: 0; right: 0; top: 14px; height: 3px; }
+.bk img { position: absolute; max-width: none; }
+.bk .nm { left: 50%; bottom: 12px; transform: translateX(-50%); }
+.inside { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)) minmax(0, 1fr); gap: 44px; align-items: center; padding-block: 72px 92px; }
+.inside .phone { --back: var(--jacaranda); width: 100%; }
+.inside .phone:nth-child(2) { --back: var(--rani); margin-top: 56px; }
+.acts { display: grid; gap: 18px; list-style: none; padding: 0; margin: 0; }
+.acts li { display: flex; gap: 16px; align-items: center; font-size: 1.125rem; }
+.acts li b { display: block; font-weight: 800; }
+.acts img { width: 52px; height: 52px; flex: none; }
+@media (max-width: 900px) { .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-block: 52px 68px; } .inside .say { grid-column: 1 / -1; max-width: 34rem; } .inside .phone:nth-child(2) { margin-top: 36px; } }
+
+/* ---------- talk ---------- */
+.talk { background: var(--baingan); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.say { display: grid; gap: 18px; max-width: 30rem; }
+.say p { font-size: 1.125rem; }
+.screen { width: min(100%, 340px); height: auto; border-radius: 34px; justify-self: center; }
+.chats .stack { display: grid; justify-items: center; padding-block: 6px 16px; cursor: pointer; }
+.chats .stack .screen { grid-area: 1 / 1; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease; transform-origin: 50% 90%; border: 8px solid var(--kajal); }
+.chats .stack .screen[data-pos="0"] { z-index: 3; }
+.chats .stack .screen[data-pos="1"] { z-index: 2; transform: translate(12px, 8px) rotate(3.5deg) scale(.97); }
+.chats .stack .screen[data-pos="2"] { z-index: 1; transform: translate(-12px, 14px) rotate(-3deg) scale(.94); }
+.chats .stack .screen[data-pos="3"] { z-index: 0; transform: translate(0, 18px) scale(.92); opacity: 0; }
+.chats .stack .screen.deal { animation: deal .85s cubic-bezier(.45,.05,.3,1) both; }
+@keyframes deal {
+  0%   { z-index: 4; transform: none; opacity: 1; }
+  45%  { z-index: 4; transform: translate(68%, -4%) rotate(14deg); }
+  50%  { z-index: 0; transform: translate(68%, -4%) rotate(14deg); }
+  100% { z-index: 0; transform: translate(-12px, 14px) rotate(-3deg) scale(.94); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chats .stack .screen { transition: opacity .4s ease; transform: none !important; }
+  .chats .stack .screen:not([data-pos="0"]) { opacity: 0; }
+  .chats .stack .screen.deal { animation: none; }
+}
+.chats .dots { display: flex; justify-content: center; gap: 2px; margin-top: 12px; }
+.chats .dots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.chats .dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--kachnar); opacity: .6; transition: background-color .3s, transform .3s, opacity .3s; }
+.chats .dots button[aria-current="true"]::before { background: var(--haldi); opacity: 1; transform: scale(1.3); }
+.slips { font-size: .9375rem; color: var(--quiet); margin-top: 14px; text-align: center; }
+.asks { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+.asks li { background: var(--jamun); padding: 10px 16px; border-radius: 20px 22px 6px 21px; font-weight: 500; }
+.callrow { display: flex; align-items: center; gap: 14px; }
+.callrow img { width: 96px; height: 96px; flex: none; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } .pad { padding-block: 52px 68px; } .screen { width: min(100%, 300px); } }
+
+/* ---------- you ---------- */
+.yours { background: var(--raat); }
+.yours .phone { --back: var(--baingan); }
+.keeps { display: grid; gap: 14px; list-style: none; padding: 0; margin: 6px 0 0; }
+.keeps li { display: flex; gap: 14px; align-items: center; font-size: 1.125rem; }
+.keeps img { width: 46px; height: 46px; flex: none; }
+
+/* ---------- care ---------- */
+.care-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.care { background: var(--baingan); border-radius: 28px 24px 30px 25px; padding: 26px 22px 28px; display: grid; gap: 10px; align-content: start; }
+.care:nth-child(2) { background: var(--anaar); border-radius: 24px 30px 25px 28px; transform: rotate(.8deg); }
+.care:nth-child(3) { background: var(--malai); color: var(--kajal); border-radius: 30px 25px 28px 24px; transform: rotate(-.8deg); }
+.care:nth-child(4) { background: var(--haldi); color: var(--kajal); }
+.care img { width: 60px; height: 60px; }
+.care .mark { font: 800 2.6rem/1 var(--f); color: var(--haldi); height: 60px; display: flex; align-items: center; letter-spacing: -.02em; }
+@media (max-width: 1000px) { .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .care-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- who ---------- */
+.who-sec { background: var(--gulab); color: var(--kajal); }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.doorcard { background: var(--malai); border-radius: 120px 120px 26px 24px; padding: 44px 26px 28px; display: grid; gap: 12px; align-content: start; justify-items: start; }
+.doorcard:nth-child(2) { background: var(--jamun); color: var(--malai); }
+.doorcard:nth-child(3) { background: var(--haldi); }
+.doorcard img { width: 76px; height: 76px; justify-self: center; margin-bottom: 4px; }
+.doorcard p { flex: 1; }
+.doorcard .btn { margin-top: 6px; }
+.doorcard:nth-child(3) .btn, .doorcard:nth-child(1) .btn { background: var(--jamun); color: var(--malai); }
+.doorcard:nth-child(3) .btn:hover, .doorcard:nth-child(1) .btn:hover { background: var(--baingan); }
+@media (max-width: 900px) { .doors { grid-template-columns: minmax(0, 1fr); } .doorcard { border-radius: 90px 90px 26px 24px; } }
+
+/* ---------- kickstarter, questions, the end ---------- */
+.ks .two { grid-template-columns: minmax(0, 1fr) auto; }
+.ks img { width: min(240px, 56vw); transform: rotate(-4deg); justify-self: center; }
+@media (max-width: 900px) { .ks .two { grid-template-columns: minmax(0, 1fr); } .ks .two img { order: -1; } }
+.faq { display: grid; gap: 10px; max-width: 46rem; margin-top: 32px; }
+.faq details { background: var(--baingan); border-radius: 26px 23px 27px 24px; padding-inline: 24px; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding-block: 14px; cursor: pointer; list-style: none; font: 700 1.1875rem/1.3 var(--f); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 14px; height: 14px; background: var(--haldi); clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%); }
+.faq details[open] summary::after { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
+.faq details p { padding-bottom: 22px; max-width: 62ch; }
+.final { position: relative; overflow: clip; background: var(--haldi); color: var(--kajal); }
+.final .wrap { display: grid; justify-items: center; gap: 20px; text-align: center; padding-block: 72px 28px; }
+.final .gita { width: 180px; }
+.final .lead { max-width: 30rem; }
+.final .signup .fields { gap: 12px; }
+.final .status.error { color: var(--anaar); }
+.final .chip span { background: var(--jamun); }
+.final .chip input:checked + span { background: var(--malai); }
+.final .chip input:focus-visible + span { outline-color: var(--kajal); }
+.final .choices { justify-content: center; }
+.final .fine { color: var(--kajal); text-align: center; }
+.final .thanks { justify-items: center; text-align: center; }
+.final .thanks .send { justify-content: center; }
+.hills { display: block; width: 100%; height: clamp(220px, 30vw, 420px); }
+footer { background: var(--raat); font-size: .9375rem; padding-block: 24px calc(96px + env(safe-area-inset-bottom, 0px)); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; color: var(--quiet); }
+/* preview copy only */
+.preview-note { background: #170F45; color: #CDBEFA; font: 500 .875rem/1.4 "Bricolage Grotesque", system-ui, sans-serif; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; text-align: center; position: relative; z-index: 5; }
+.preview-note b { color: #FFF3DC; font-weight: 700; }
+.preview-note button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 14px 16px 13px 17px; background: #43319E; color: #FFF3DC; font: 600 .875rem/1 "Bricolage Grotesque", system-ui, sans-serif; cursor: pointer; }
+.preview-note button[aria-pressed="true"] { background: #FFC93C; color: #170F45; }
+</style>
+<script>
+// Preview copy: sign-ups on this page go nowhere, so trying the form never touches the real waitlist.
+(function () {
+  var real = window.fetch.bind(window);
+  window.fetch = function (u, o) {
+    if (String(u).indexOf("/functions/v1/waitlist") < 0) return real(u, o);
+    return new Promise(function (r) { setTimeout(function () { r(new Response('{"ok":true}', { status: 200, headers: { "content-type": "application/json" } })); }, 500); });
+  };
+})();
+</script>
+</head>
+<body>
+<div class="preview-note"><span><b>Preview copy.</b> The redone Your Friend, Gita page. Sign-ups here aren't saved.</span></div>
+<main id="top">
+
+  <!-- ============ the top ============ -->
+  <div class="hero">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="top">
+        <a class="name" href="#top"><img src="assets/favicon.svg" alt="" width="34" height="34">Your Friend, Gita</a>
+        <nav aria-label="Main">
+          <a href="#day">The practice</a>
+          <a href="#read">The book</a>
+          <a href="#talk">Gita</a>
+          <a href="#faq">Questions</a>
+        </nav>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>The Bhagavad Gita, <em>ten minutes a day</em></h1>
+          <p class="lede">A meditation and wisdom app built on one of the greatest books of all time. <b>A guided meditation, a verse and a short quiz each day.</b> The whole book in plain English or Hindi. And a warm, slightly witty guide to call when life gets complicated.</p>
+          <form class="signup" id="join" novalidate>
+            <div class="fields">
+              <div class="row">
+                <label class="hp" for="hp-1">Company</label>
+                <input class="hp" id="hp-1" name="company" type="text" tabindex="-1" autocomplete="off">
+                <label for="email-1" class="hp">Email address</label>
+                <input id="email-1" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+                <button class="btn" type="submit">Join the waitlist</button>
+              </div>
+              <fieldset class="choices">
+                <legend class="hp">Your phone</legend>
+                <span class="label" aria-hidden="true">I'm on</span>
+                <label class="chip"><input type="radio" name="platform" value="iphone"><span>iPhone</span></label>
+                <label class="chip"><input type="radio" name="platform" value="android"><span>Android</span></label>
+                <label class="chip"><input type="radio" name="platform" value="both"><span>Both</span></label>
+              </fieldset>
+              <p class="status" role="status" aria-live="polite"></p>
+              <p class="fine">iPhone first, then Android. We'll email you about the launch and our Kickstarter.</p>
+            </div>
+            <div class="thanks" role="status">
+              <strong>You're on the list</strong>
+              <p>We'll write when the app is ready and when the Kickstarter opens.</p>
+              <div class="send"><span>Know someone who'd read it with you?</span><button class="btn small share" type="button">Send them this page</button></div>
+            </div>
+          </form>
+        </div>
+        <div class="stage">
+          <img class="disc" src="assets/sun.svg" alt="" width="600" height="600">
+          <div class="phone tilt-r"><img src="assets/next/app-home.webp" width="786" height="1704" alt="Home in the app at night. A house with a string of marigolds for the week, a phone booth that says Call Gita, a book open at chapter 2, and a path past the verse of the day, today's quiz and a ten minute meditation"></div>
+          <img class="peek" src="assets/wave.svg" alt="Gita, a small flame in a pink clay lamp, waving" width="200" height="200">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ what would help you most ============ -->
+  <section class="help on-light" id="start">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#2E2178" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+    <div class="wrap pad">
+      <div class="help-head rise">
+        <h2>What would help you most?</h2>
+        <p class="lead">The app opens with this question. Pick one and meet the verse your first day is built on.</p>
+      </div>
+      <div class="help-grid">
+        <div class="goals rise" role="group" aria-label="What would help you most?">
+          <button class="goal" type="button" data-goal="calm" aria-pressed="true"><img src="assets/next/icon-lotus.svg" alt="" width="56" height="56">A calmer mind</button>
+          <button class="goal" type="button" data-goal="decision" aria-pressed="false"><img src="assets/next/icon-door.svg" alt="" width="56" height="56">Better decisions</button>
+          <button class="goal" type="button" data-goal="kindness" aria-pressed="false"><img src="assets/next/icon-friend.svg" alt="" width="56" height="56">Kinder to people</button>
+          <button class="goal" type="button" data-goal="work" aria-pressed="false"><img src="assets/next/icon-bow.svg" alt="" width="56" height="56">Stronger at work</button>
+        </div>
+        <div class="first rise" id="first" aria-live="polite">
+          <div id="first-verse" class="swap" style="display:grid;gap:14px">
+            <p class="big"><span id="fv-num">6.35</span><span class="who" id="fv-who">Krishna</span></p>
+            <blockquote id="fv-text">No doubt about it, Arjuna, the mind is restless and hard to hold. But it can be done, through practice and through letting go.</blockquote>
+            <p class="more" id="fv-more"></p>
+            <p class="sa" id="fv-sa" lang="sa">असंशयं महाबाहो मनो दुर्निग्रहं चलम् । अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥</p>
+          </div>
+          <ol class="steps" aria-label="Your first day with this verse">
+            <li><img src="assets/next/icon-book.svg" alt="" width="44" height="44">Hear it</li>
+            <li><img src="assets/next/icon-phone.svg" alt="" width="44" height="44">Talk it over</li>
+            <li><img src="assets/next/icon-ocean.svg" alt="" width="44" height="44">Breathe with it</li>
+            <li><img src="assets/next/icon-star.svg" alt="" width="44" height="44">Remember it</li>
+          </ol>
+          <form class="signup" novalidate data-interest="calm" id="first-form">
+            <div class="fields">
+              <div class="row">
+                <label class="hp" for="hp-0">Company</label>
+                <input class="hp" id="hp-0" name="company" type="text" tabindex="-1" autocomplete="off">
+                <label for="email-0" class="hp">Email address</label>
+                <input id="email-0" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+                <button class="btn" type="submit">Start me with <span id="fv-btn">6.35</span></button>
+              </div>
+              <p class="status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="thanks" role="status">
+              <strong>You're on the list</strong>
+              <p>We'll write when the app is ready and when the Kickstarter opens.</p>
+              <div class="send"><span>Know someone who'd read it with you?</span><button class="btn small share" type="button">Send them this page</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ the day ============ -->
+  <section id="day">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF8420" d="M0 0H1440V60C1260 34 1090 44 890 62C660 84 440 66 260 48C150 38 60 46 0 54Z"/><path fill="#FFC93C" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+    <div class="wrap day-head">
+      <h2 class="rise">A small practice for every day</h2>
+      <p class="lead quiet rise">Sit, read, answer. About ten minutes, and every day you show up a marigold opens on your string.</p>
+      <div class="string rise" id="string" role="img" aria-label="A week on a string. Five days practiced, one missed, and today still a bud">
+        <svg viewBox="0 0 560 46" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14C140 40 420 40 558 14" fill="none" stroke="#FF8420" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        <ol aria-hidden="true">
+          <li><span class="bead"></span>T</li>
+          <li><span class="bead"><img src="assets/next/icon-marigold.svg" alt=""></span>F</li>
+          <li><span class="bead"><img src="assets/next/icon-marigold.svg" alt=""></span>S</li>
+          <li><span class="bead"><img src="assets/next/icon-marigold.svg" alt=""></span>S</li>
+          <li><span class="bead"><img src="assets/next/icon-marigold.svg" alt=""></span>M</li>
+          <li><span class="bead"><img src="assets/next/icon-marigold.svg" alt=""></span>T</li>
+          <li class="today"><span class="bead"><img src="assets/next/icon-marigold.svg" alt=""></span>W</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="band sitting on-light">
+      <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#2E2178" d="M0 0H1440V40C1300 60 1120 26 900 34C680 42 470 70 270 52C160 42 70 30 0 36Z"/></svg>
+      <div class="wrap two">
+        <div class="say rise">
+          <span class="stop"><i>1</i>Sit</span>
+          <h2>Ten minutes with one picture from the Gita</h2>
+          <p>Each guided meditation gives you a story to picture, some breathing and one verse to carry into your day. The picture starts restless and settles as you do.</p>
+          <p><span class="num">6.19</span> Picture a lamp in a place with no wind. Its flame doesn't flicker.</p>
+        </div>
+        <div class="phone tilt rise"><div class="sit" id="sit"></div></div>
+      </div>
+    </div>
+
+    <div class="band verse on-light">
+      <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF8DB6" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+      <div class="wrap two">
+        <div class="say rise">
+          <span class="stop"><i>2</i>Read</span>
+          <h2>One verse, in words you'd actually use</h2>
+          <p>The verse of the day waits on a signpost by the path. Read it in plain English or Hindi, with the Sanskrit a press away, and hear it read aloud.</p>
+          <p>That's Arjuna, a warrior, admitting what everyone who has tried to sit still already knows.</p>
+        </div>
+        <div class="card rise" id="votd">
+          <p class="big">6.34</p>
+          <p class="text" id="votd-text" aria-live="polite">The mind really is restless, Krishna. It's wild, strong and stubborn. Holding it still seems as hard as holding the wind.</p>
+          <p class="who">Arjuna</p>
+          <div class="pills" role="group" aria-label="Language">
+            <button type="button" data-l="en" aria-pressed="true">English</button>
+            <button type="button" data-l="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+            <button type="button" data-l="sa" aria-pressed="false">Sanskrit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band quiz">
+      <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF3DC" d="M0 0H1440V40C1300 60 1120 26 900 34C680 42 470 70 270 52C160 42 70 30 0 36Z"/></svg>
+      <div class="wrap two">
+        <div class="say rise">
+          <span class="stop" style="color:var(--haldi)"><i style="background:var(--haldi);color:var(--kajal)">3</i>Answer</span>
+          <h2>A short quiz, so it stays with you</h2>
+          <p class="quiet">Three questions a day on what you've read. Every right answer is a glass of chai on your shelf.</p>
+          <p class="quiet">This is one of today's. Have a go.</p>
+        </div>
+        <div class="q rise" id="quiz">
+          <img class="wheel" src="assets/next/flower-genda.svg" alt="" width="76" height="76">
+          <h3 id="q-title">Arjuna says the mind is as hard to hold as the wind. How does Krishna say it can be steadied?</h3>
+          <button class="opt" type="button">By force of will alone</button>
+          <button class="opt" type="button" data-right>Through practice and letting go</button>
+          <button class="opt" type="button">It can't be steadied</button>
+          <div class="after" role="status">
+            <strong id="q-say">Right!</strong>
+            <img id="q-chai" src="assets/next/icon-chai.svg" alt="A glass of chai" width="84" height="84">
+            <p>Arjuna calls the mind restless and hard to control (<span class="num">6.34</span>). Krishna agrees, but says it can be held by practice and letting go (<span class="num">6.35</span>).</p>
+            <p class="quiet" id="q-then">And that's today's marigold.</p>
+            <a class="btn" href="#join" data-cta>Keep the streak going</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ read ============ -->
+  <section class="read on-light" id="read">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#2E2178" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+    <div class="wrap read-head">
+      <h2 class="rise">The whole book, a shelf at a time</h2>
+      <p class="rise">Eighteen chapters, each with its own flower. Pull one out.</p>
+    </div>
+    <div class="shelves" id="shelves"></div>
+    <div class="wrap inside">
+      <div class="phone tilt rise"><img src="assets/next/app-scroll.webp" width="786" height="1704" loading="lazy" alt="Chapter 2 in the app. A hand-cut picture of Krishna leaning over Arjuna, who has sunk down in the chariot, then the first verse, 2.1"></div>
+      <div class="phone tilt-r rise"><img src="assets/next/app-verse.webp" width="786" height="1704" loading="lazy" alt="Verse 2.47 picked out on the page, with five things to do with it. Ask Gita, Note, Listen, Star and Bookmark"></div>
+      <div class="say rise">
+        <h3 style="font-size:1.75rem">It reads like a story, because it is one</h3>
+        <p>Two friends in a chariot, the hardest day of one of their lives, and a conversation that has lasted a few thousand years. Scroll it like a picture book. Press any verse to stop on it.</p>
+        <ul class="acts">
+          <li><img src="assets/next/icon-headphones.svg" alt="" width="52" height="52"><span><b>Hear it</b>Every chapter and verse, read aloud to you.</span></li>
+          <li><img src="assets/next/icon-star.svg" alt="" width="52" height="52"><span><b>Keep it</b>Star a verse, bookmark your place, write a note.</span></li>
+          <li><img src="assets/next/icon-lotus.svg" alt="" width="52" height="52"><span><b>Watch it grow</b>Each chapter's flower fills with colour as you read.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ talk ============ -->
+  <section class="talk" id="talk">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#BBA6F5" d="M0 0H1440V40C1300 60 1120 26 900 34C680 42 470 70 270 52C160 42 70 30 0 36Z"/></svg>
+    <div class="wrap two pad">
+      <div class="say rise">
+        <h2>And when a verse won't leave you alone, call Gita</h2>
+        <p>Gita is a warm, slightly witty guide to the book. Write or call, in English, Hindi or Hinglish. Expect to be called beta.</p>
+        <ul class="asks" aria-label="Things people ask">
+          <li>big pitch tomorrow and my hands are shaking</li>
+          <li>does 2.47 mean i shouldn't care if i fail?</li>
+          <li>stay near mom or take the job?</li>
+        </ul>
+        <p>Anything Gita says the book says comes with its verse number. Open it and read it for yourself.</p>
+        <div class="callrow"><img src="assets/next/gita-call.svg" alt="Gita holding a telephone" width="96" height="96" loading="lazy"><p class="quiet">There's a phone booth on the Home screen. It says Call Gita. It works.</p></div>
+      </div>
+      <figure class="chats" aria-label="Example chats">
+        <div class="stack">
+          <img class="screen" src="assets/chat-pune.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a job offer from a startup in Austin while their mother, 68, lives alone in Pune. Gita says it is not an easy pull, and that at the very end of the Gita, in 18.63, Krishna leaves the choice to Arjuna: think it all through, and then do what you choose. Then, sit with your mother over a cup of chai.">
+          <img class="screen" src="assets/chat-meaning.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks whether 2.47 means they shouldn't care if they fail. Gita says absolutely not: Krishna is pointing to where your true power lies. You control the effort; the result depends on a thousand other things.">
+          <img class="screen" src="assets/chat-nerves.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone has a big pitch to the board at 9 and their hands are shaking at midnight. Gita reminds them Arjuna's hands shook too, and with 2.47 says the slides and preparation are the work, and how the board reacts is the fruit. Get some rest.">
+          <img class="screen" src="assets/chat-coworker.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how to not let a coworker get on their nerves in every meeting. Gita brings in Krishna's tortoise from 2.58, quietly pulling its legs into its shell, and says to be the little tortoise next time.">
+          <img class="screen" src="assets/chat-anger.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone asks how the Gita says anger ruins a person. Gita walks through 2.62 and 2.63: dwelling turns into attachment, desire into anger, and anger clouds the mind like mud stirred up in a clear pond.">
+          <img class="screen" src="assets/chat-practice.webp" width="860" height="1864" loading="lazy" alt="A chat in the app. Someone skipped day 4 of waking at 6 to meditate. Gita says don't beat yourself up, and with 2.40 that those four mornings weren't wasted. Tomorrow is another morning.">
+        </div>
+        <div class="dots" role="group" aria-label="Choose an example">
+          <button type="button" aria-label="Example 1 of 6" aria-current="true"></button>
+          <button type="button" aria-label="Example 2 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 3 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 4 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 5 of 6" aria-current="false"></button>
+          <button type="button" aria-label="Example 6 of 6" aria-current="false"></button>
+        </div>
+        <figcaption class="slips">Real replies from Gita, shortened.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ you ============ -->
+  <section class="yours">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#43319E" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+    <div class="wrap two pad">
+      <div class="phone tilt rise"><img src="assets/next/app-you.webp" width="786" height="1704" loading="lazy" alt="The You screen in the app. A courtyard at night with a string of marigolds labelled Streaks, a garden of flowers and a painted box labelled Found things"></div>
+      <div class="say rise">
+        <h2>A courtyard that fills up as you go</h2>
+        <p>Everything you do lands somewhere you can see it. Nothing is a number on a dashboard.</p>
+        <ul class="keeps">
+          <li><img src="assets/next/icon-marigold.svg" alt="" width="46" height="46" loading="lazy">A marigold for every day you practice</li>
+          <li><img src="assets/next/icon-chai.svg" alt="" width="46" height="46" loading="lazy">A glass of chai for every right answer</li>
+          <li><img src="assets/next/icon-lotus.svg" alt="" width="46" height="46" loading="lazy">A garden of the chapters you've read</li>
+          <li><img src="assets/next/icon-star.svg" alt="" width="46" height="46" loading="lazy">Your starred verses, notes and saved chats</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ care ============ -->
+  <section>
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#1E1554" d="M0 0H1440V40C1300 60 1120 26 900 34C680 42 470 70 270 52C160 42 70 30 0 36Z"/></svg>
+    <div class="wrap pad">
+      <h2 class="rise">Four things we were careful about</h2>
+      <div class="care-grid">
+        <div class="care rise"><p class="mark">2.47</p><h3>Every verse wears its number</h3><p>Anything we say the Gita says carries its chapter and verse. Press it and read the verse yourself.</p></div>
+        <div class="care rise"><img src="assets/next/icon-book.svg" alt="" width="60" height="60" loading="lazy"><h3>A translation of our own</h3><p>Made from the Sanskrit in plain words, then checked against two older translations for meaning.</p></div>
+        <div class="care rise"><img src="assets/next/icon-chai.svg" alt="" width="60" height="60" loading="lazy"><h3>From an Indian home</h3><p>Chai glasses, marigolds, a phone booth, a little Hinglish. Lovely if you grew up with them, and if you didn't.</p></div>
+        <div class="care rise"><img src="assets/next/icon-door.svg" alt="" width="60" height="60" loading="lazy"><h3>Room for everyone</h3><p>Believe anything, or nothing. You don't need to be Hindu, and you can start from zero.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ who ============ -->
+  <section class="who-sec on-light">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#2E2178" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+    <div class="wrap pad">
+      <h2 class="rise">Which one is you?</h2>
+      <div class="doors">
+        <div class="doorcard rise">
+          <img src="assets/next/gita-read.svg" alt="" width="76" height="76" loading="lazy">
+          <h3>It was always on a shelf at home</h3>
+          <p>You grew up around the Gita and never really read it. Start at chapter 1, in words you'd use yourself.</p>
+          <button class="btn small pick" type="button" data-interest="grew-up">That's me</button>
+        </div>
+        <div class="doorcard rise">
+          <img src="assets/next/icon-lotus.svg" alt="" width="76" height="76" loading="lazy">
+          <h3>You want a practice that sticks</h3>
+          <p>A story, a picture and one verse give you something to sit with, and a reason to come back tomorrow.</p>
+          <button class="btn small pick" type="button" data-interest="calm">That's me</button>
+        </div>
+        <div class="doorcard rise">
+          <img src="assets/next/gita-happy.svg" alt="" width="76" height="76" loading="lazy">
+          <h3>You've only ever heard of it</h3>
+          <p>It's a talk between two friends about how to act when every choice is hard. No background needed.</p>
+          <button class="btn small pick" type="button" data-interest="curious">That's me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ kickstarter ============ -->
+  <section class="ks" id="kickstarter">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF8DB6" d="M0 0H1440V40C1300 60 1120 26 900 34C680 42 470 70 270 52C160 42 70 30 0 36Z"/></svg>
+    <div class="wrap two pad">
+      <div class="say rise">
+        <h2 id="ks-title">Our Kickstarter is on its way</h2>
+        <p id="ks-copy">Join the waitlist and we'll email you when it opens.</p>
+        <div><a class="btn" id="ks-link" href="#join">Tell me when it opens</a></div>
+      </div>
+      <img class="rise" src="assets/tortoise.svg" alt="" width="240" height="240" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ============ questions ============ -->
+  <section id="faq">
+    <div class="wrap pad" style="padding-top:24px">
+      <h2>Good questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>Do I need to be Hindu, or know the Gita?</summary>
+          <p>No. It's for anyone, whatever you believe, and you can start from zero.</p>
+        </details>
+        <details>
+          <summary>How much time does it take?</summary>
+          <p>About ten minutes a day for the meditation, the verse and the quiz. Reading and talking with Gita are there when you want more.</p>
+        </details>
+        <details>
+          <summary>Is it a religious app?</summary>
+          <p>It's a meditation and wisdom app. It shows you what the book says, verse by verse, and never tells you what to believe.</p>
+        </details>
+        <details>
+          <summary>Whose translation is it?</summary>
+          <p>Our own. We made the English and Hindi from the public-domain Sanskrit and cross-checked them against two older public-domain translations, by Annie Besant and K. T. Telang.</p>
+        </details>
+        <details>
+          <summary>Which languages?</summary>
+          <p>English and Hindi, with the Sanskrit for every verse. You can talk with Gita in English, Hindi or Hinglish.</p>
+        </details>
+        <details>
+          <summary>When can I get it, and what will it cost?</summary>
+          <p>iPhone comes first, then Android. It will be a paid subscription, with seven free days for new subscribers.</p>
+        </details>
+        <details>
+          <summary>What happens to my email?</summary>
+          <p>We'll email you about the launch and our Kickstarter. To come off the list, write to <a href="mailto:hello@yourfriendgita.com">hello@yourfriendgita.com</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ the end ============ -->
+  <section class="final on-yellow on-light">
+    <svg class="edge" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path fill="#2E2178" d="M0 0H1440V46C1270 22 1090 30 890 48C660 70 450 52 264 34C154 24 60 32 0 40Z"/></svg>
+    <div class="wrap">
+      <img class="gita" src="assets/chai.svg" alt="" loading="lazy" width="180" height="180">
+      <h2>Come and sit with us</h2>
+      <p class="lead">Ten minutes a day, with one of the greatest books of all time.</p>
+      <form class="signup" id="join-2" novalidate>
+        <div class="fields">
+          <div class="row">
+            <label class="hp" for="hp-2">Company</label>
+            <input class="hp" id="hp-2" name="company" type="text" tabindex="-1" autocomplete="off">
+            <label for="email-2" class="hp">Email address</label>
+            <input id="email-2" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+            <button class="btn dark" type="submit">Join the waitlist</button>
+          </div>
+          <fieldset class="choices">
+            <legend class="hp">Your phone</legend>
+            <span class="label" aria-hidden="true">I'm on</span>
+            <label class="chip"><input type="radio" name="platform" value="iphone"><span>iPhone</span></label>
+            <label class="chip"><input type="radio" name="platform" value="android"><span>Android</span></label>
+            <label class="chip"><input type="radio" name="platform" value="both"><span>Both</span></label>
+          </fieldset>
+          <div class="row"><label class="hp" for="interest-2">What brings you here?</label><select id="interest-2" name="interest">
+            <option value="">What brings you here? (optional)</option>
+            <option value="grew-up">Grew up with it, want to go deeper</option>
+            <option value="calm">A calmer mind</option>
+            <option value="decisions">Working through something big</option>
+            <option value="kindness">Being kinder to people</option>
+            <option value="work">Steadier at work</option>
+            <option value="reading">Want to read the whole thing</option>
+            <option value="curious">Curious about the Gita</option>
+            <option value="other">Something else</option>
+          </select></div>
+          <p class="status" role="status" aria-live="polite"></p>
+          <p class="fine">We'll email you about the launch and our Kickstarter.</p>
+        </div>
+        <div class="thanks" role="status">
+          <strong>You're on the list</strong>
+          <p>We'll write when the app is ready and when the Kickstarter opens.</p>
+          <div class="send"><span>Know someone who'd read it with you?</span><button class="btn small dark share" type="button">Send them this page</button></div>
+        </div>
+      </form>
+    </div>
+    <img class="hills" src="assets/hills.svg" alt="" loading="lazy">
+  </section>
+</main>
+
+<button class="btn pin" type="button" id="pin" aria-hidden="true" tabindex="-1">Join the waitlist</button>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Your Friend, Gita</span>
+    <span><a href="mailto:hello@yourfriendgita.com">hello@yourfriendgita.com</a> · <a href="https://iristfu.github.io/gita-legal/privacy/">Privacy policy</a></span>
+  </div>
+</footer>
+
+<script>
+// Settings: where sign-ups go, and the Kickstarter page once it exists (leave empty until then).
+const params = new URLSearchParams(location.search);
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+// On this computer only, ?waitlist=<url> sends sign-ups somewhere else, so trying the form never touches the real list.
+const WAITLIST_URL = (LOCAL && params.get("waitlist")) || "https://umeiddjtiirjtcxzurkw.supabase.co/functions/v1/waitlist";
+const KICKSTARTER_URL = "";
+// Set to false to close the forms: they say "Sign-ups open soon" and take nothing.
+const SIGNUPS_OPEN = true;
+const SHARE_URL = "https://yourfriendgita.com/?utm_source=friend";
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+if (KICKSTARTER_URL) {
+  document.getElementById("ks-title").textContent = "We're on Kickstarter";
+  document.getElementById("ks-copy").textContent = "Back us and help bring the app to more people.";
+  const link = document.getElementById("ks-link");
+  link.textContent = "Back us on Kickstarter";
+  link.href = KICKSTARTER_URL;
+  link.target = "_blank";
+  link.rel = "noopener";
+}
+
+let source = params.get("utm_source") || params.get("ref") || "";
+if (!source && document.referrer) {
+  try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) source = h; } catch {}
+}
+
+// ---------- a few specks in the night sky, placed the same way every time ----------
+{
+  const sky = document.getElementById("sky"), tones = ["#6A50CF", "#BBA6F5", "#FFF3DC", "#FFC93C", "#F0287C", "#FF8420"];
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 46; i++) {
+    const d = document.createElement("i"), size = 3 + rnd() * 6;
+    // down the sides and across the top and bottom, never under the words
+    let x = rnd() * 100; const y = 12 + rnd() * 86;
+    const narrow = innerWidth < 900;
+    if (narrow ? (y > 14 && y < 58 && x > 5 && x < 95) : (y > 24 && y < 86 && x > 9 && x < 52)) x = narrow ? (x < 50 ? rnd() * 4 : 96 + rnd() * 3) : (x < 30 ? rnd() * 9 : 52 + rnd() * 48);
+    d.style.cssText = `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;background:${tones[i % 3 === 0 ? Math.floor(rnd() * 6) : Math.floor(rnd() * 2)]}`;
+    sky.appendChild(d);
+  }
+}
+
+// ---------- the forms ----------
+// What someone picked on the page ("A calmer mind", "That's me") rides along with whichever form they use.
+let picked = "";
+const forms = [...document.querySelectorAll("form.signup")];
+for (const form of forms) {
+  const status = form.querySelector(".status");
+  const button = form.querySelector("button[type=submit]");
+  if (!SIGNUPS_OPEN) {
+    for (const el of form.querySelectorAll("input, select, button[type=submit]")) el.disabled = true;
+    button.textContent = "Sign-ups open soon";
+    form.setAttribute("aria-label", "Waitlist, opening soon");
+  }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!SIGNUPS_OPEN) return;
+    const data = new FormData(form);
+    const email = String(data.get("email") || "").trim();
+    status.classList.remove("error");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      status.textContent = "That email address doesn't look right. Check it and try again.";
+      status.classList.add("error");
+      form.querySelector("input[type=email]").focus();
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "Adding you…";
+    try {
+      const res = await fetch(WAITLIST_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email,
+          platform: data.get("platform") || null,
+          interest: data.get("interest") || form.dataset.interest || picked || null,
+          source: source || null,
+          company: data.get("company") || "",
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "We couldn't add you just now. Try again in a minute.");
+      // One sign-up is enough: every form on the page says thanks.
+      for (const f of forms) { f.classList.add("done"); f.querySelector(".status").textContent = ""; }
+      form.querySelector(".thanks").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+    } catch (err) {
+      status.textContent = err instanceof TypeError
+        ? "Couldn't reach us. Check your connection and try again."
+        : err.message;
+      status.classList.add("error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+// After signing up: pass the page on.
+for (const b of document.querySelectorAll(".share")) {
+  b.addEventListener("click", async () => {
+    const data = { title: "Your Friend, Gita", text: "The Bhagavad Gita, ten minutes a day.", url: SHARE_URL };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(SHARE_URL);
+      b.textContent = "Link copied";
+    } catch (err) { if (err && err.name !== "AbortError") b.textContent = "yourfriendgita.com"; }
+  });
+}
+
+// ---------- what would help you most: the verse each first day is built on (the app's own four, mobile/src/lib/onboarding.ts) ----------
+{
+  const GOALS = {
+    calm: { id: "6.35", who: "Krishna", interest: "calm", en: "No doubt about it, Arjuna, the mind is restless and hard to hold. But it can be done, through practice and through letting go.", sa: "असंशयं महाबाहो मनो दुर्निग्रहं चलम् । अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥" },
+    decision: { id: "18.63", who: "Krishna", interest: "decisions", en: "So now I've told you the wisdom that's more secret than any secret. Think it all through, and then do what you choose.", sa: "इति ते ज्ञानमाख्यातं गुह्याद्‌गुह्यतरं मया । विमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥" },
+    kindness: { id: "12.13", who: "Krishna", interest: "kindness", en: "Someone who hates no one, who is friendly and kind, who doesn't think of anything as \"mine\" and has no ego, who stays the same in sorrow and in joy and is quick to forgive,", more: "The sentence runs on into 12.14, where Krishna says such a person is dear to him.", sa: "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । निर्ममो निरहंकारः समदुःखसुखः क्षमी ॥" },
+    work: { id: "2.47", who: "Krishna", interest: "work", en: "You have a right to your work, but never to its fruits. Don't work for the fruits, and don't let that stop you from working.", sa: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥" },
+  };
+  const $ = (id) => document.getElementById(id);
+  const buttons = [...document.querySelectorAll(".goal")], box = $("first-verse"), form = $("first-form");
+  const show = (key, mine) => {
+    const g = GOALS[key];
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.goal === key)));
+    $("fv-num").textContent = g.id; $("fv-btn").textContent = g.id; $("fv-who").textContent = g.who;
+    $("fv-text").textContent = g.en; $("fv-more").textContent = g.more || ""; $("fv-sa").textContent = g.sa;
+    form.dataset.interest = g.interest;
+    if (mine) { picked = g.interest; box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap"); }
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.goal, true)));
+  show("calm", false);
+}
+
+// ---------- the verse of the day, in three scripts ----------
+{
+  const TEXT = {
+    en: "The mind really is restless, Krishna. It's wild, strong and stubborn. Holding it still seems as hard as holding the wind.",
+    hi: "कृष्ण, मन सच में बहुत चंचल है—बेचैन करने वाला, ताकतवर और ज़िद्दी। मुझे लगता है इसे रोकना हवा को रोकने जितना कठिन है।",
+    sa: "चञ्चलं हि मनः कृष्ण प्रमाथि बलवद्‌दृढम् ।\nतस्याहं निग्रहं मन्ये वायोरिव सुदुष्करम् ॥",
+    iast: "cañcalaṃ hi manaḥ kṛṣṇa pramāthi balavaddṛḍham | tasyāhaṃ nigrahaṃ manye vāyoriva suduṣkaram ||",
+  };
+  const out = document.getElementById("votd-text"), pills = [...document.querySelectorAll("#votd .pills button")];
+  pills.forEach((p) => p.addEventListener("click", () => {
+    const l = p.dataset.l;
+    pills.forEach((x) => x.setAttribute("aria-pressed", String(x === p)));
+    out.classList.toggle("sa", l !== "en");
+    out.lang = l === "en" ? "en" : l;
+    out.textContent = TEXT[l];
+    if (l === "sa") { const s = document.createElement("small"); s.textContent = TEXT.iast; s.lang = "sa-Latn"; out.appendChild(s); }
+  }));
+}
+
+// ---------- one of today's questions: a right answer is a glass of chai, and today's marigold opens ----------
+{
+  const quiz = document.getElementById("quiz"), opts = [...quiz.querySelectorAll(".opt")], string = document.getElementById("string");
+  opts.forEach((o) => o.addEventListener("click", () => {
+    if (quiz.classList.contains("answered")) return;
+    const right = o.hasAttribute("data-right");
+    quiz.classList.add("answered");
+    opts.forEach((x) => { x.disabled = true; if (x.hasAttribute("data-right")) x.classList.add("right"); });
+    if (!right) o.classList.add("wrong");
+    document.getElementById("q-say").textContent = right ? "Right!" : "Not quite";
+    document.getElementById("q-chai").hidden = !right;
+    // Any answer counts toward the day, as in the app.
+    string.classList.add("done");
+    string.setAttribute("aria-label", "A week on a string. Five days practiced, one missed, and today's marigold has opened");
+  }));
+}
+
+// ---------- the example chats take turns: a new one every few seconds while on screen, paused while you hover or pick one ----------
+{
+  const fig = document.querySelector(".chats"), shots = [...fig.querySelectorAll(".screen")], dots = [...fig.querySelectorAll(".dots button")];
+  let at = 0, timer = 0, seen = false, held = false;
+  const n = shots.length;
+  const show = (k) => {
+    const was = at;
+    at = (k + n) % n;
+    shots.forEach((s, i) => {
+      const pos = (i - at + n) % n;
+      s.dataset.pos = String(Math.min(pos, 3));
+      s.setAttribute("aria-hidden", String(pos !== 0));
+      if (pos <= 2) s.loading = "eager";
+      s.classList.remove("deal");
+    });
+    // The card that was on top is dealt off and slid under the deck.
+    if (was !== at) { const out = shots[was]; void out.offsetWidth; out.classList.add("deal"); }
+    dots.forEach((d, i) => d.setAttribute("aria-current", i === at ? "true" : "false"));
+  };
+  shots.forEach((s) => s.addEventListener("animationend", () => s.classList.remove("deal")));
+  fig.querySelector(".stack").addEventListener("click", () => { show(at + 1); held = true; tick(); });
+  const tick = () => { clearTimeout(timer); if (seen && !held && !calm.matches) timer = setTimeout(() => { show(at + 1); tick(); }, 7000); };
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); held = true; tick(); }));
+  fig.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { held = true; tick(); } });
+  fig.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { held = false; tick(); } });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; tick(); }, { threshold: 0.4 }).observe(fig);
+  calm.addEventListener("change", tick);
+  show(0);
+}
+
+// ---------- "That's me": remember the answer and go to the last form ----------
+{
+  const last = document.getElementById("join-2"), select = document.getElementById("interest-2");
+  for (const b of document.querySelectorAll(".pick")) {
+    b.addEventListener("click", () => {
+      picked = b.dataset.interest;
+      select.value = picked;
+      last.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+      setTimeout(() => last.querySelector("input[type=email]").focus({ preventScroll: true }), calm.matches ? 0 : 600);
+    });
+  }
+}
+
+// ---------- things come up into place as you reach them ----------
+{
+  let waiting = [...document.querySelectorAll(".rise")];
+  waiting.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; });
+  const look = () => {
+    const edge = innerHeight * 0.94;
+    waiting = waiting.filter((el) => { if (el.getBoundingClientRect().top > edge) return true; el.classList.add("in"); return false; });
+    if (!waiting.length) { removeEventListener("scroll", look); removeEventListener("resize", look); }
+  };
+  addEventListener("scroll", look, { passive: true });
+  addEventListener("resize", look);
+  addEventListener("load", look);
+  look();
+}
+
+// ---------- Join the waitlist stays one tap away: it shows once the first form is out of sight and hides near a form or after signing up ----------
+{
+  const pin = document.getElementById("pin"), first = forms[0];
+  const near = new Set();
+  const update = () => {
+    const show = near.size === 0 && first.getBoundingClientRect().bottom < 0 && !forms.some((f) => f.classList.contains("done"));
+    pin.classList.toggle("on", show);
+    pin.setAttribute("aria-hidden", String(!show));
+    pin.tabIndex = show ? 0 : -1;
+    // Yellow on yellow vanishes: over a yellow section it turns dark.
+    const y = innerHeight - 40;
+    pin.classList.toggle("over-yellow", [...document.querySelectorAll(".help, .on-yellow")].some((e) => { const r = e.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
+  };
+  [...forms, ...document.querySelectorAll("[data-cta]")].forEach((f) => new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); update(); }).observe(f));
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  pin.addEventListener("click", () => {
+    first.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+    setTimeout(() => first.querySelector("input[type=email]").focus({ preventScroll: true }), calm.matches ? 0 : 500);
+  });
+  update();
+}
+</script>
+<script type="module" src="assets/moving.js"></script>
+</body>
+</html>

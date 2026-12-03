@@ -439,10 +439,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
       <div class="help-grid">
         <div class="goals rise" role="group" aria-label="What would help you most?">
-          <button class="goal" type="button" data-goal="calm" aria-pressed="true"><img src="assets/next/icon-lotus.svg" alt="" width="56" height="56">A calmer mind</button>
-          <button class="goal" type="button" data-goal="decision" aria-pressed="false"><img src="assets/next/icon-door.svg" alt="" width="56" height="56">Better decisions</button>
-          <button class="goal" type="button" data-goal="kindness" aria-pressed="false"><img src="assets/next/icon-friend.svg" alt="" width="56" height="56">Kinder to people</button>
-          <button class="goal" type="button" data-goal="work" aria-pressed="false"><img src="assets/next/icon-bow.svg" alt="" width="56" height="56">Stronger at work</button>
+          <button class="goal" type="button" data-goal="overthinking" aria-pressed="true"><img src="assets/next/icon-ocean.svg" alt="" width="56" height="56">Stop overthinking</button>
+          <button class="goal" type="button" data-goal="decision" aria-pressed="false"><img src="assets/next/icon-door.svg" alt="" width="56" height="56">Make a hard decision</button>
+          <button class="goal" type="button" data-goal="pressure" aria-pressed="false"><img src="assets/next/icon-bow.svg" alt="" width="56" height="56">Stay steady under pressure</button>
+          <button class="goal" type="button" data-goal="start" aria-pressed="false"><img src="assets/next/icon-marigold.svg" alt="" width="56" height="56">Stop putting things off</button>
+          <button class="goal" type="button" data-goal="stretch" aria-pressed="false"><img src="assets/next/icon-lotus.svg" alt="" width="56" height="56">Get through a hard stretch</button>
+          <button class="goal" type="button" data-goal="people" aria-pressed="false"><img src="assets/next/icon-tortoise.svg" alt="" width="56" height="56">Deal with difficult people</button>
         </div>
         <div class="first rise" id="first" aria-live="polite">
           <div id="first-verse" class="swap" style="display:grid;gap:14px">
@@ -457,7 +459,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><img src="assets/next/icon-ocean.svg" alt="" width="44" height="44">Breathe with it</li>
             <li><img src="assets/next/icon-star.svg" alt="" width="44" height="44">Remember it</li>
           </ol>
-          <form class="signup" novalidate data-interest="calm" id="first-form">
+          <form class="signup" novalidate data-interest="overthinking" id="first-form">
             <div class="fields">
               <div class="row">
                 <label class="hp" for="hp-0">Company</label>
@@ -669,7 +671,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <img src="assets/next/icon-lotus.svg" alt="" width="76" height="76" loading="lazy">
           <h3>You want a practice that sticks</h3>
           <p>A story, a picture and one verse give you something to sit with, and a reason to come back tomorrow.</p>
-          <button class="btn small pick" type="button" data-interest="calm">That's me</button>
+          <button class="btn small pick" type="button" data-interest="overthinking">That's me</button>
         </div>
         <div class="doorcard rise">
           <img src="assets/next/gita-happy.svg" alt="" width="76" height="76" loading="lazy">
@@ -756,11 +758,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </fieldset>
           <div class="row"><label class="hp" for="interest-2">What brings you here?</label><select id="interest-2" name="interest">
             <option value="">What brings you here? (optional)</option>
+            <option value="overthinking">Stop overthinking</option>
+            <option value="decisions">Make a hard decision</option>
+            <option value="pressure">Stay steady under pressure</option>
+            <option value="procrastination">Stop putting things off</option>
+            <option value="stretch">Get through a hard stretch</option>
+            <option value="people">Deal with difficult people</option>
             <option value="grew-up">Grew up with it, want to go deeper</option>
-            <option value="calm">A calmer mind</option>
-            <option value="decisions">Working through something big</option>
-            <option value="kindness">Being kinder to people</option>
-            <option value="work">Steadier at work</option>
             <option value="reading">Want to read the whole thing</option>
             <option value="curious">Curious about the Gita</option>
             <option value="other">Something else</option>
@@ -895,13 +899,15 @@ for (const b of document.querySelectorAll(".share")) {
   });
 }
 
-// ---------- what would help you most: the verse each first day is built on (the app's own four, mobile/src/lib/onboarding.ts) ----------
+// ---------- what would help you most: the verse each first day is built on (six goals being tried out; the app's tour has four, mobile/src/lib/onboarding.ts) ----------
 {
   const GOALS = {
-    calm: { id: "6.35", who: "Krishna", interest: "calm", en: "No doubt about it, Arjuna, the mind is restless and hard to hold. But it can be done, through practice and through letting go.", sa: "असंशयं महाबाहो मनो दुर्निग्रहं चलम् । अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥" },
+    overthinking: { id: "6.35", who: "Krishna", interest: "overthinking", en: "No doubt about it, Arjuna, the mind is restless and hard to hold. But it can be done, through practice and through letting go.", sa: "असंशयं महाबाहो मनो दुर्निग्रहं चलम् । अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥" },
     decision: { id: "18.63", who: "Krishna", interest: "decisions", en: "So now I've told you the wisdom that's more secret than any secret. Think it all through, and then do what you choose.", sa: "इति ते ज्ञानमाख्यातं गुह्याद्‌गुह्यतरं मया । विमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥" },
-    kindness: { id: "12.13", who: "Krishna", interest: "kindness", en: "Someone who hates no one, who is friendly and kind, who doesn't think of anything as \"mine\" and has no ego, who stays the same in sorrow and in joy and is quick to forgive,", more: "The sentence runs on into 12.14, where Krishna says such a person is dear to him.", sa: "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । निर्ममो निरहंकारः समदुःखसुखः क्षमी ॥" },
-    work: { id: "2.47", who: "Krishna", interest: "work", en: "You have a right to your work, but never to its fruits. Don't work for the fruits, and don't let that stop you from working.", sa: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥" },
+    pressure: { id: "2.48", who: "Krishna", interest: "pressure", en: "Do your work grounded in yoga, Arjuna, and let go of clinging to it. Stay the same whether you succeed or fail. That evenness is what yoga means.", sa: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनंजय । सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥" },
+    start: { id: "6.5", who: "Krishna", interest: "procrastination", en: "Lift yourself up by your own effort, and don't drag yourself down. You are your own best friend, and you are your own worst enemy.", sa: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत् । आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः ॥" },
+    stretch: { id: "2.14", who: "Krishna", interest: "stretch", en: "Cold and heat, pleasure and pain all come from the senses meeting the world. They come and go, and none of them lasts, so learn to bear them, Arjuna.", sa: "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः । आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥" },
+    people: { id: "2.58", who: "Krishna", interest: "people", en: "Like a tortoise pulling its legs into its shell, they can pull their senses back from the things around them. Their wisdom stands firm.", sa: "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः । इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥" },
   };
   const $ = (id) => document.getElementById(id);
   const buttons = [...document.querySelectorAll(".goal")], box = $("first-verse"), form = $("first-form");
@@ -914,7 +920,7 @@ for (const b of document.querySelectorAll(".share")) {
     if (mine) { picked = g.interest; box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap"); }
   };
   buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.goal, true)));
-  show("calm", false);
+  show("overthinking", false);
 }
 
 // ---------- the verse of the day, in three scripts ----------

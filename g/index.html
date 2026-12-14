@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something for you · Your Friend, Gita</title>
+<meta name="description" content="A friend made you something. Open it in Your Friend, Gita.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Something for you">
+<meta property="og:description" content="Open it in Your Friend, Gita.">
+<meta property="og:image" content="https://yourfriendgita.com/assets/gift-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A parrot carrying a pink bead with a heart drawn on it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1554">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+/* Where a gift's link lands for someone who doesn't have the app yet (a bead, a mala, a verse, a letter sent from the
+   app). On a phone that has the app the link opens the app and this page is never seen (.well-known/
+   apple-app-site-association). Here it says who made what, and one button gets the app; the link is put on the
+   clipboard on the way, so the app can open the gift the first time it's opened. Look: design/IDENTITY.md. */
+:root { --raat: #1E1554; --jamun: #2D2378; --baingan: #43319E; --kachnar: #BBA6F5; --haldi: #FFC93C; --aam: #FFB01F; --genda: #FF8A1F; --rani: #F0287A;
+  --malai: #FFF3DC; --kajal: #170F45; --f: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--raat); color: var(--malai); font: 400 1.0625rem/1.5 var(--f); -webkit-font-smoothing: antialiased;
+  display: grid; place-items: center; padding: 28px; text-align: center; overflow: hidden; }
+main { max-width: 22rem; width: 100%; display: grid; gap: 16px; justify-items: center; }
+.scene { position: relative; width: 240px; height: 190px; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bird { position: absolute; left: 96px; top: 0; width: 132px; height: 132px; transform-origin: 50% 80%; animation: bob 3.2s ease-in-out infinite; }
+.bead { transform-origin: 78px 128px; animation: swing 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes swing { 50% { transform: rotate(-5deg); } }
+h1 { margin: 0; font: 800 2.125rem/1.08 var(--f); letter-spacing: -.015em; color: var(--haldi); text-wrap: balance; }
+p { margin: 0; color: var(--kachnar); text-wrap: balance; }
+.btn { display: block; width: 100%; min-height: 60px; margin-top: 8px; padding: 16px 22px; border: 0; border-radius: 28px 25px 30px 24px; background: var(--haldi); color: var(--kajal);
+  font: 700 1.1875rem/1.4 var(--f); text-decoration: none; cursor: pointer; }
+.btn:active { background: var(--aam); transform: translateY(2px); }
+.quiet { color: var(--malai); font-weight: 600; text-underline-offset: 4px; min-height: 48px; display: inline-flex; align-items: center; }
+:focus-visible { outline: 3px solid var(--haldi); outline-offset: 3px; border-radius: 8px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 240 190">
+      <path d="M4 150 C 60 120, 150 176, 236 138" fill="none" stroke="#FF8A1F" stroke-width="3" stroke-linecap="round"/>
+      <g class="bead">
+        <path d="M78 96 C 96 95, 111 110, 110 128 C 110 147, 95 160, 77 160 C 59 160, 45 146, 46 127 C 46 110, 60 97, 78 96 Z" fill="#F0287A"/>
+        <path d="M78 141 C 66 132, 62 124, 66 118 C 70 113, 76 115, 78 120 C 80 115, 86 113, 90 118 C 94 124, 90 132, 78 141 Z" fill="none" stroke="#FFF3DC" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <img class="bird" src="../assets/parrot.svg" alt="">
+  </div>
+  <h1 id="title">A friend made you something</h1>
+  <p id="say">It opens in Your Friend, Gita.</p>
+  <button class="btn" id="open" type="button">Get the app to open it</button>
+  <a class="quiet" id="have" href="#">I have the app</a>
+</main>
+<script>
+// The code in the link is all this page needs. The same letters the server makes codes from (supabase/functions/_shared/gifts.ts).
+(function () {
+  var GIFT = 'https://umeiddjtiirjtcxzurkw.supabase.co/functions/v1/gift';
+  // The app's page on the App Store (mobile/eas.json, ascAppId). It works from the day the app is on the store.
+  var STORE = 'https://apps.apple.com/app/id6826102055';
+  var code = new URLSearchParams(location.search).get('c') || '';
+  var title = document.getElementById('title'), say = document.getElementById('say'), open = document.getElementById('open'), have = document.getElementById('have');
+  if (!/^[2-9A-HJKMNP-Z]{16}$/.test(code)) {
+    title.textContent = 'This link isn’t whole';
+    say.textContent = 'Ask your friend to send it again.';
+    open.hidden = true; have.hidden = true;
+    return;
+  }
+  var link = 'https://yourfriendgita.com/g/?c=' + code, app = 'yourfriendgita://g?c=' + code;
+
+  // Who made what: two first names and the kind of thing, nothing of the gift itself.
+  var WHAT = {
+    bead: ['made you a bead', 'Open it and meditate for one minute. It’s the first bead on your own mala.'],
+    mala: ['made you a mala', 'Twenty-seven days, strung for you.'],
+    verse: ['sent you a verse', 'One verse of the Gita, picked for you.'],
+    letter: ['sent you a letter', 'Something Gita said that made them think of you.'],
+  };
+  fetch(GIFT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'peek', code: code }) })
+    .then(function (r) { if (r.status === 404 || r.status === 410) throw 'gone'; return r.ok ? r.json() : null; })
+    .then(function (g) {
+      var what = g && WHAT[g.kind];
+      if (!what) return;
+      title.textContent = (g.from || 'A friend') + ' ' + what[0];
+      say.textContent = what[1];
+    })
+    .catch(function (e) {
+      if (e !== 'gone') return;
+      title.textContent = 'This one has gone';
+      say.textContent = 'Ask your friend to send another.';
+      open.hidden = true; have.hidden = true;
+    });
+
+  // The button gets the app. On the way the link goes on the clipboard, so the app can open this gift the first time
+  // it's opened. Someone who has the app and still landed here (a browser inside another app) uses the quiet link.
+  open.addEventListener('click', function () {
+    // as an address (so the phone knows it is one, and the app can ask for only that) and as plain text
+    try {
+      var plain = function () { return navigator.clipboard.writeText(link).catch(function () {}); };
+      if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({ 'text/uri-list': new Blob([link], { type: 'text/uri-list' }), 'text/plain': new Blob([link], { type: 'text/plain' }) })]).catch(plain);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) plain();
+    } catch (e) {}
+    setTimeout(function () { location.href = STORE; }, 160);
+  });
+  have.href = app;
+})();
+</script>
+</body>
+</html>

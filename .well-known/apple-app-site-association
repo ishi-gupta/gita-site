@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["57LZWWN22G.com.yourfriendgita.app"],
+        "components": [
+          { "/": "/g", "comment": "a gift's link opens the app" },
+          { "/": "/g/*", "comment": "a gift's link opens the app" }
+        ]
+      }
+    ]
+  }
+}
